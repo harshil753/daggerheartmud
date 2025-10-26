@@ -43,3 +43,4 @@ async function testImageGeneration() {
 
 // Run the test
 testImageGeneration().catch(console.error);
+

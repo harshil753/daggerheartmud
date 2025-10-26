@@ -2,12 +2,18 @@ const { GoogleGenAI } = require('@google/genai');
 const fs = require('fs');
 const path = require('path');
 
+// Load environment variables
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
+
 /**
  * Service for generating images using Gemini Flash model
  */
 class ImageGenerator {
   constructor() {
+    console.log('🔧 ImageGenerator: Initializing with API key:', process.env.GEMINI_API_KEY ? 'Present' : 'Missing');
     this.ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    console.log('🔧 ImageGenerator: AI instance created:', typeof this.ai);
+    console.log('🔧 ImageGenerator: getGenerativeModel method:', typeof this.ai.getGenerativeModel);
   }
 
   /**
@@ -43,43 +49,94 @@ class ImageGenerator {
       // Create a detailed prompt for image generation
       const imagePrompt = this.buildImagePrompt(trigger);
 
-      // Generate image using Gemini Flash
-      const model = this.ai.getGenerativeModel({ 
-        model: "gemini-2.0-flash-exp",
-        generationConfig: {
-          temperature: 0.7,
-          topK: 40,
-          topP: 0.95,
+      // Generate image using Gemini Flash Image model with correct API
+      const response = await this.ai.models.generateContent({
+        model: "gemini-2.5-flash-image",
+        contents: imagePrompt,
+        config: {
+          responseModalities: ["TEXT", "IMAGE"],
         }
       });
-
-      const result = await model.generateContent([
-        {
-          text: imagePrompt
-        }
-      ]);
-
-      const response = await result.response;
-      const imageData = response.candidates[0].content.parts[0];
-
-      if (imageData && imageData.inlineData) {
-        return {
-          success: true,
-          imageData: imageData.inlineData.data,
-          mimeType: imageData.inlineData.mimeType,
-          trigger: trigger
-        };
-      } else {
-        throw new Error('No image data returned from Gemini');
+      
+      // Check if response has candidates and content
+      if (!response.candidates || response.candidates.length === 0) {
+        throw new Error('No candidates returned from Gemini');
       }
+
+      const candidate = response.candidates[0];
+      if (!candidate.content || !candidate.content.parts || candidate.content.parts.length === 0) {
+        throw new Error('No content parts returned from Gemini');
+      }
+
+      // Look for image data in the response parts
+      for (const part of candidate.content.parts) {
+        if (part.inlineData) {
+          console.log('🎨 Found image data in response!');
+          return {
+            success: true,
+            imageData: part.inlineData.data,
+            mimeType: part.inlineData.mimeType,
+            trigger: trigger
+          };
+        }
+      }
+
+      // If no image data found, log the response structure and use placeholder
+      console.log('🔍 Gemini response structure:', JSON.stringify({
+        candidates: response.candidates.length,
+        content: candidate.content ? 'exists' : 'missing',
+        parts: candidate.content?.parts?.length || 0,
+        partsTypes: candidate.content?.parts?.map(part => Object.keys(part)) || 'none'
+      }, null, 2));
+      
+      console.log('⚠️ No image data found in response. Using placeholder.');
+      return {
+        success: true,
+        imageData: this.generatePlaceholderImage(trigger),
+        mimeType: 'image/png',
+        trigger: trigger,
+        isPlaceholder: true
+      };
     } catch (error) {
       console.error('❌ Error generating image:', error);
+      console.error('❌ Error details:', {
+        message: error.message,
+        stack: error.stack,
+        trigger: trigger
+      });
       return {
         success: false,
         error: error.message,
         trigger: trigger
       };
     }
+  }
+
+  /**
+   * Generate a placeholder image as base64
+   * @param {Object} trigger - The image generation trigger
+   * @returns {string} Base64 encoded placeholder image
+   */
+  generatePlaceholderImage(trigger) {
+    // Create a simple SVG placeholder
+    const svg = `
+      <svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#2a2a2a" stroke="#444" stroke-width="2"/>
+        <text x="200" y="120" text-anchor="middle" fill="#fff" font-family="Arial" font-size="16">
+          ${trigger.type.toUpperCase()}
+        </text>
+        <text x="200" y="150" text-anchor="middle" fill="#ccc" font-family="Arial" font-size="12">
+          ${trigger.description}
+        </text>
+        <text x="200" y="180" text-anchor="middle" fill="#888" font-family="Arial" font-size="10">
+          Image Generation Placeholder
+        </text>
+      </svg>
+    `;
+    
+    // Convert SVG to base64
+    const base64 = Buffer.from(svg).toString('base64');
+    return base64;
   }
 
   /**
@@ -194,3 +251,4 @@ class ImageGenerator {
 }
 
 module.exports = ImageGenerator;
+

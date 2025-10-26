@@ -277,6 +277,22 @@ body {
   display: flex;
   flex: 1;
   overflow: hidden;
+  min-height: 500px;
+}
+
+.game-left-section {
+  flex: 0 0 75%;
+  min-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-sidebar {
+  flex: 0 0 25%;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
 }
 
 /* LOCKED: Left section at 75% width - DO NOT MODIFY */
@@ -297,10 +313,11 @@ body {
   flex: 1;
   padding: 1rem;
   background: #1a1a1a;
-  height: 100%;
+  min-height: 400px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0; /* Prevents flex item from shrinking below content size */
 }
 
 .terminal-panel.hidden {
@@ -308,7 +325,8 @@ body {
 }
 
 .terminal-panel.visible {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
 .inventory-panel {
@@ -1202,4 +1220,188 @@ body {
   margin: 0;
   white-space: pre;
   line-height: 1.2;
+}
+
+/* Image Display Section */
+.image-section {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+/* Inventory Item Styles */
+.clickable {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 0.5rem;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clickable:hover {
+  background-color: #3a3a3a;
+}
+
+.expand-icon {
+  font-size: 0.75rem;
+  color: #888;
+  margin-left: 0.5rem;
+}
+
+.item-details {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #1a1a1a;
+  border-radius: 4px;
+  border-left: 3px solid #4a9eff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.item-details.collapsed {
+  display: none;
+}
+
+.item-details.expanded {
+  display: block;
+}
+
+.item-details > div {
+  margin-bottom: 0.5rem;
+}
+
+.item-details > div:last-child {
+  margin-bottom: 0;
+}
+
+.item-details strong {
+  color: #4a9eff;
+  margin-right: 0.5rem;
+}
+
+.equipped-badge {
+  background: #22c55e;
+  color: #000;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Domain Card Styles */
+.domain-card {
+  background: #2a2a2a;
+  border-radius: 6px;
+  border: 1px solid #444;
+  overflow: hidden;
+}
+
+.domain-card-header {
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.domain-card-header:hover {
+  background-color: #3a3a3a;
+}
+
+.domain-details {
+  padding: 0.75rem;
+  background: #1a1a1a;
+  border-top: 1px solid #444;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.domain-details > div {
+  margin-bottom: 0.5rem;
+}
+
+.domain-details > div:last-child {
+  margin-bottom: 0;
+}
+
+.domain-details strong {
+  color: #4a9eff;
+  margin-right: 0.5rem;
+}
+
+.image-section h3 {
+  color: #fff;
+  font-size: 1rem;
+  margin: 0 0 0.75rem 0;
+  font-weight: 600;
+}
+
+.image-display-area {
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+  border: 2px dashed #555;
+  border-radius: 6px;
+  background: #1a1a1a;
+  position: relative;
+}
+
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #666;
+}
+
+.placeholder-content {
+  text-align: center;
+}
+
+.placeholder-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-text {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.generated-image {
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #444;
+}
+
+.generated-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.image-caption {
+  padding: 0.5rem;
+  background: #333;
+  color: #ccc;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.image-type-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
 }

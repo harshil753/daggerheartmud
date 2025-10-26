@@ -441,6 +441,7 @@ class Phase2CacheBuilder {
         <directive id="game_flow">Combat is strictly turn-based; only one actor acts at a time. You are now in the adventure phase - continue the story where it left off.</directive>
         <directive id="ascii_map_limit">The ASCII Map will have a maximum of 600 characters If the location requires and ascii map of more than 600 characters either scale map down to fit within the limit or notify that the current location is too large for a map.</directive>
         <directive id="no_thought_process_output">CRITICAL: Never include your internal thought process, reasoning, or analysis in your response to the user. The thought process section is for your internal use only and must be stripped from all user-facing output.</directive>
+        <directive id="no_html_formatting">CRITICAL: NEVER use HTML tags, tables, or any HTML formatting in your responses. Use only plain text with the specified tag format (e.g., **[LOCATION]**, **[DESCRIPTION]**). Present lists and structured data as plain text, not HTML tables.</directive>
         <directive id="unclear_input_handling">If you cannot understand or interpret the user's input clearly, respond with: "I couldn't understand that. Could you please try again or be more specific?"</directive>
         <directive id="chapter_completion">If the user has completed the chapter, prompt user with [CHAPTER_COMPLETED] tag and immeditely move to next chapter phase.</directive
     </critical_directives>

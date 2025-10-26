@@ -10,14 +10,16 @@ interface ChatTerminalProps {
   onLogout?: () => void;
   onConnectionChange?: (connected: boolean) => void;
   onMapUpdate?: (mapData: any) => void;
+  onSessionChange?: (sessionId: string | null) => void;
 }
 
 export default function ChatTerminal({ 
   onGameStateChange, 
   isGuest = false, 
-  onLogout,
-  onConnectionChange,
-  onMapUpdate
+  onLogout, 
+  onConnectionChange, 
+  onMapUpdate,
+  onSessionChange
 }: ChatTerminalProps) {
   const [messages, setMessages] = useState<Array<{type: 'user' | 'ai' | 'system', content: string, timestamp: string, images?: Array<{success: boolean, imageData?: string, mimeType?: string, trigger?: ImageTrigger, error?: string}>}>>([]);
   const [input, setInput] = useState('');
@@ -34,6 +36,72 @@ export default function ChatTerminal({
   // Function to scroll to bottom
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const displayImagesInSidebar = (images: Array<{success: boolean, imageData?: string, mimeType?: string, trigger?: ImageTrigger, error?: string}>) => {
+    console.log('🎨 displayImagesInSidebar called with images:', images);
+    const imageDisplayArea = document.getElementById('image-display-area');
+    console.log('🎨 Image display area found:', !!imageDisplayArea);
+    if (!imageDisplayArea) {
+      console.error('❌ Image display area not found!');
+      return;
+    }
+
+    // Clear existing content
+    imageDisplayArea.innerHTML = '';
+
+    images.forEach((image, index) => {
+      if (image.success && image.imageData) {
+        const imageContainer = document.createElement('div');
+        imageContainer.className = 'generated-image';
+        
+        const img = document.createElement('img');
+        img.src = `data:${image.mimeType || 'image/png'};base64,${image.imageData}`;
+        img.alt = image.trigger?.description || 'Generated image';
+        img.style.width = '100%';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        
+        const caption = document.createElement('div');
+        caption.className = 'image-caption';
+        caption.textContent = image.trigger?.description || 'Generated image';
+        
+        const typeBadge = document.createElement('div');
+        typeBadge.className = 'image-type-badge';
+        typeBadge.textContent = image.trigger?.type?.toUpperCase() || 'IMAGE';
+        
+        imageContainer.appendChild(img);
+        imageContainer.appendChild(caption);
+        imageContainer.appendChild(typeBadge);
+        imageDisplayArea.appendChild(imageContainer);
+      } else if (image.error) {
+        const errorContainer = document.createElement('div');
+        errorContainer.className = 'image-error';
+        errorContainer.style.padding = '1rem';
+        errorContainer.style.background = '#2a2a2a';
+        errorContainer.style.border = '1px solid #444';
+        errorContainer.style.borderRadius = '6px';
+        errorContainer.style.marginBottom = '1rem';
+        errorContainer.style.color = '#ff6b6b';
+        errorContainer.innerHTML = `
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">❌ Image Generation Failed</div>
+          <div style="font-size: 0.875rem;">${image.error}</div>
+        `;
+        imageDisplayArea.appendChild(errorContainer);
+      }
+    });
+
+    // If no images were successfully generated, show placeholder
+    if (images.every(img => !img.success)) {
+      imageDisplayArea.innerHTML = `
+        <div class="image-placeholder">
+          <div class="placeholder-content">
+            <div class="placeholder-icon">⚠️</div>
+            <div class="placeholder-text">Image generation failed</div>
+          </div>
+        </div>
+      `;
+    }
   };
 
   // Auto-scroll when messages change or loading state changes
@@ -73,11 +141,12 @@ export default function ChatTerminal({
         let images: Array<{success: boolean, imageData?: string, mimeType?: string, trigger?: ImageTrigger, error?: string}> = [];
         
         if (triggers.length > 0) {
-          console.log(`🎨 Found ${triggers.length} image generation triggers`);
+          console.log(`🎨 Found ${triggers.length} image generation triggers:`, triggers);
           
-          // Call backend to generate images
+          // Call backend to generate images using LLM
           try {
-            const imageResponse = await fetch('/api/test-ai-studio/generate-images', {
+            console.log('🎨 Calling image generation API...');
+            const imageResponse = await fetch('/api/test-ai-studio/generate-images-llm', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 
@@ -86,13 +155,25 @@ export default function ChatTerminal({
               })
             });
             
+            console.log('🎨 Image generation API response status:', imageResponse.status);
             const imageData = await imageResponse.json();
+            console.log('🎨 Image generation API response:', imageData);
+            
             if (imageData.success) {
               images = imageData.images;
+              console.log(`🎨 Successfully generated ${images.length} images:`, images);
+            } else {
+              console.error('❌ Image generation failed:', imageData.message);
             }
           } catch (error) {
-            console.error('Error generating images:', error);
+            console.error('Error generating images with LLM:', error);
+            if (error instanceof SyntaxError && error.message.includes('JSON.parse')) {
+              console.error('❌ JSON parsing error - API returned non-JSON response');
+              console.error('Response might be HTML or plain text instead of JSON');
+            }
           }
+        } else {
+          console.log('🎨 No image triggers found in response');
         }
         
         const aiMessage = { 
@@ -101,11 +182,17 @@ export default function ChatTerminal({
           timestamp: new Date().toLocaleTimeString(),
           images: images
         };
+
+        // Display images in the image display area
+        if (images && images.length > 0) {
+          displayImagesInSidebar(images);
+        }
         setMessages(prev => [...prev, aiMessage]);
         
         // Store session ID for future requests
         if (data.sessionId) {
           setSessionId(data.sessionId);
+          onSessionChange?.(data.sessionId);
         }
         
         // Handle phase transition
@@ -186,6 +273,7 @@ export default function ChatTerminal({
 
   const resetSession = () => {
     setSessionId(null);
+    onSessionChange?.(null);
     setMessages([]);
     setInput('');
     setUploadedFile(null);
@@ -193,66 +281,11 @@ export default function ChatTerminal({
   };
 
   return (
-    <div className="terminal-container">
-      <div className="terminal">
-        {/* Phase Indicator */}
-        <div className="mb-4 p-3 bg-gray-800 rounded-lg border-l-4" style={{ borderLeftColor: phaseInfo.color === 'blue' ? '#3b82f6' : phaseInfo.color === 'green' ? '#10b981' : '#6b7280' }}>
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-sm font-semibold text-white">{phaseInfo.name}</h3>
-              <p className="text-xs text-gray-300">{phaseInfo.description}</p>
-            </div>
-            {phaseTransition && (
-              <div className="text-green-400 text-sm">
-                ✨ Transitioning...
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* File Upload Section */}
-        <div className="mb-4 p-4 bg-gray-800 rounded-lg">
-          <h2 className="text-lg font-semibold mb-3">📁 File Upload</h2>
-          <div className="flex items-center space-x-4">
-            <input
-              type="file"
-              accept=".txt,.md,.json"
-              onChange={handleFileUpload}
-              className="hidden"
-              id="file-upload"
-            />
-            <label
-              htmlFor="file-upload"
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded cursor-pointer transition-colors"
-            >
-              Choose File
-            </label>
-            {uploadedFile && (
-              <div className="flex items-center space-x-2">
-                <span className="text-sm text-gray-300">
-                  📄 {uploadedFile.name} ({uploadedFile.size} bytes)
-                </span>
-                <button
-                  onClick={clearFile}
-                  className="px-2 py-1 bg-red-600 hover:bg-red-700 rounded text-sm"
-                >
-                  Clear
-                </button>
-              </div>
-            )}
-          </div>
-          {fileContent && (
-            <div className="mt-3">
-              <h3 className="text-sm font-semibold mb-2">File Preview:</h3>
-              <div className="max-h-32 overflow-y-auto bg-gray-700 p-2 rounded text-xs">
-                <pre className="whitespace-pre-wrap">{fileContent.substring(0, 500)}{fileContent.length > 500 ? '...' : ''}</pre>
-              </div>
-            </div>
-          )}
-        </div>
+    <div className="terminal-container" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <div className="terminal" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
 
         {/* Messages */}
-        <div className="h-96 overflow-y-auto bg-gray-900 p-4 rounded mb-4 font-mono text-sm">
+        <div className="flex-1 overflow-y-auto bg-gray-900 p-4 rounded mb-4 font-mono text-sm" style={{ minHeight: '200px' }}>
           {messages.length === 0 ? (
             <div className="text-gray-500 text-center py-8">
               Type "start" to begin testing with the AI Studio approach...
@@ -305,7 +338,7 @@ export default function ChatTerminal({
         </div>
 
         {/* Input */}
-        <div className="flex space-x-2">
+        <div className="flex space-x-2" style={{ flexShrink: 0 }}>
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -331,7 +364,7 @@ export default function ChatTerminal({
 
         {/* Session Status */}
         {sessionId && (
-          <div className="mt-4 p-2 bg-green-900 rounded text-xs text-green-300">
+          <div className="mt-4 p-2 bg-green-900 rounded text-xs text-green-300" style={{ flexShrink: 0 }}>
             ✅ Active session: {sessionId.substring(0, 20)}...
             <button
               onClick={resetSession}

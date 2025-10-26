@@ -12,6 +12,7 @@ const SupabaseStorage = require('../services/supabaseStorage');
 const Phase2CacheBuilder = require('../services/phase2CacheBuilder');
 const ConversationHistoryManager = require('../utils/conversationHistoryManager');
 const ImageGenerator = require('../services/imageGenerator');
+const AutoSeeder = require('../services/autoSeeder');
 
 // Initialize Gemini with the current package
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
@@ -116,6 +117,311 @@ function extractStatChanges(responseText) {
   }
   
   return statChanges;
+}
+
+/**
+ * Extract and store campaign and character data from AI response
+ */
+async function extractAndStoreGameData(sessionId, responseText) {
+  try {
+    console.log('📊 Extracting game data from AI response');
+    
+    // Extract campaign data from response
+    const campaignMatch = responseText.match(/\[CAMPAIGN_TITLE\]:\s*(.+)/);
+    const campaignTitle = campaignMatch ? campaignMatch[1].trim() : `Campaign_${Date.now()}`;
+    
+    const campaignLengthMatch = responseText.match(/\[CAMPAIGN_LENGTH\]:\s*(.+)/);
+    const campaignLength = campaignLengthMatch ? campaignLengthMatch[1].trim() : 'Medium';
+    
+    const campaignDescMatch = responseText.match(/\[CAMPAIGN_DESCRIPTION\]:\s*(.+)/);
+    const campaignDescription = campaignDescMatch ? campaignDescMatch[1].trim() : 'AI Generated Campaign';
+    
+    // Extract character data from response
+    const characterNameMatch = responseText.match(/\*\*\[CHARACTER_NAME\]\*\*:\s*(.+)/);
+    const characterName = characterNameMatch ? characterNameMatch[1].trim() : `Character_${Date.now()}`;
+    
+    const characterClassMatch = responseText.match(/\*\*\[CHARACTER_CLASS\]\*\*:\s*(.+)/);
+    const characterClass = characterClassMatch ? characterClassMatch[1].trim() : 'Warrior';
+    
+    const characterAncestryMatch = responseText.match(/\*\*\[CHARACTER_ANCESTRY\]\*\*:\s*(.+)/);
+    const characterAncestry = characterAncestryMatch ? characterAncestryMatch[1].trim() : 'Human';
+    
+    const characterCommunityMatch = responseText.match(/\*\*\[CHARACTER_COMMUNITY\]\*\*:\s*(.+)/);
+    const characterCommunity = characterCommunityMatch ? characterCommunityMatch[1].trim() : 'Highborne';
+    
+    // Extract HP and other stats
+    const characterHPMatch = responseText.match(/\*\*\[CHARACTER_HP\]\*\*:\s*(\d+)/);
+    const characterHP = characterHPMatch ? parseInt(characterHPMatch[1]) : 6;
+    
+    const characterStressMatch = responseText.match(/\*\*\[CHARACTER_STRESS\]\*\*:\s*(\d+)/);
+    const characterStress = characterStressMatch ? parseInt(characterStressMatch[1]) : 0;
+    
+    const characterHopeMatch = responseText.match(/\*\*\[CHARACTER_HOPE\]\*\*:\s*(\d+)/);
+    const characterHope = characterHopeMatch ? parseInt(characterHopeMatch[1]) : 2;
+    
+    const characterFearMatch = responseText.match(/\*\*\[CHARACTER_FEAR\]\*\*:\s*(\d+)/);
+    const characterFear = characterFearMatch ? parseInt(characterFearMatch[1]) : 0;
+    
+    // Extract traits
+    const agilityMatch = responseText.match(/Agility:\s*([+-]?\d+)/);
+    const agility = agilityMatch ? parseInt(agilityMatch[1]) : 0;
+    
+    const strengthMatch = responseText.match(/Strength:\s*([+-]?\d+)/);
+    const strength = strengthMatch ? parseInt(strengthMatch[1]) : 0;
+    
+    const finesseMatch = responseText.match(/Finesse:\s*([+-]?\d+)/);
+    const finesse = finesseMatch ? parseInt(finesseMatch[1]) : 0;
+    
+    const instinctMatch = responseText.match(/Instinct:\s*([+-]?\d+)/);
+    const instinct = instinctMatch ? parseInt(instinctMatch[1]) : 0;
+    
+    const presenceMatch = responseText.match(/Presence:\s*([+-]?\d+)/);
+    const presence = presenceMatch ? parseInt(presenceMatch[1]) : 0;
+    
+    const knowledgeMatch = responseText.match(/Knowledge:\s*([+-]?\d+)/);
+    const knowledge = knowledgeMatch ? parseInt(knowledgeMatch[1]) : 0;
+    
+    // Extract equipment data
+    const primaryWeaponMatch = responseText.match(/\*\*\[PRIMARY_WEAPON\]\*\*:\s*(.+)/);
+    const primaryWeapon = primaryWeaponMatch ? primaryWeaponMatch[1].trim() : null;
+    
+    const armorMatch = responseText.match(/\*\*\[ARMOR\]\*\*:\s*(.+)/);
+    const armor = armorMatch ? armorMatch[1].trim() : null;
+    
+    const accessoriesMatch = responseText.match(/\*\*\[ACCESSORIES\]\*\*:\s*(.+)/);
+    const accessories = accessoriesMatch ? accessoriesMatch[1].trim() : null;
+    
+    const currencyMatch = responseText.match(/\*\*\[CURRENCY\]\*\*:\s*(.+)/);
+    const currency = currencyMatch ? currencyMatch[1].trim() : null;
+    
+    // Extract domains and experiences
+    const domainsMatch = responseText.match(/\*\*\[CHARACTER_DOMAIN_CARDS\]\*\*:\s*([\s\S]*?)(?=\*\*\[|$)/);
+    const domains = domainsMatch ? domainsMatch[1].trim().split('\n').map(d => d.trim()).filter(d => d) : [];
+    
+    // Parse domains - handle comma-separated domains in single lines
+    const parsedDomains = [];
+    domains.forEach(domainLine => {
+      if (domainLine.includes(',')) {
+        // Split by comma and clean up each domain
+        const splitDomains = domainLine.split(',').map(d => d.trim()).filter(d => d);
+        parsedDomains.push(...splitDomains);
+      } else {
+        parsedDomains.push(domainLine);
+      }
+    });
+    
+    const experiencesMatch = responseText.match(/\*\*\[CHARACTER_EXPERIENCES\]\*\*:\s*([\s\S]*?)(?=\*\*\[|$)/);
+    const experiences = experiencesMatch ? experiencesMatch[1].trim().split('\n').map(e => e.trim()).filter(e => e) : [];
+    
+    // Parse experiences with modifiers
+    const parsedExperiences = experiences.map(exp => {
+      const match = exp.match(/^(.+?)\s*([+-]?\d+)$/);
+      if (match) {
+        return {
+          name: match[1].trim(),
+          modifier: parseInt(match[2])
+        };
+      }
+      return {
+        name: exp,
+        modifier: 0
+      };
+    });
+    
+    // Create campaign data
+    const campaignData = {
+      title: campaignTitle,
+      description: campaignDescription,
+      storyLength: campaignLength,
+      totalChapters: campaignLength === 'Short' ? 4 : campaignLength === 'Medium' ? 8 : 12,
+      campaignData: {
+        setting: 'Fantasy World',
+        conflict: 'Adventure awaits',
+        goals: 'Complete the quest'
+      },
+      worldState: {}
+    };
+    
+    // Create character data
+    const characterData = {
+      name: characterName,
+      class: characterClass,
+      ancestry: characterAncestry,
+      community: characterCommunity,
+      level: 1,
+      hitPoints: characterHP,
+      stress: characterStress,
+      hopeTokens: characterHope,
+      fearTokens: characterFear,
+      agility: agility,
+      strength: strength,
+      finesse: finesse,
+      instinct: instinct,
+      presence: presence,
+      knowledge: knowledge,
+      primary_weapon: primaryWeapon,
+      armor: armor,
+      accessories: accessories,
+      currency: currency,
+      domains: parsedDomains,
+      experiences: parsedExperiences
+    };
+    
+    console.log('🔍 EXTRACTED CHARACTER DATA:', {
+      name: characterName,
+      class: characterClass,
+      ancestry: characterAncestry,
+      community: characterCommunity,
+      hp: characterHP,
+      stress: characterStress,
+      hope: characterHope,
+      fear: characterFear,
+      agility: agility,
+      strength: strength,
+      finesse: finesse,
+      instinct: instinct,
+      presence: presence,
+      knowledge: knowledge,
+      primary_weapon: primaryWeapon,
+      armor: armor,
+      accessories: accessories,
+      currency: currency,
+      domains: parsedDomains,
+      experiences: parsedExperiences
+    });
+    
+    // Store campaign in database
+    const campaignId = await supabaseStorage.storeCampaign(sessionId, campaignData);
+    console.log('✅ Campaign stored with ID:', campaignId);
+    
+    // Store character in database - map field names to database schema
+    const dbCharacterData = {
+      name: characterData.name,
+      ancestry: characterData.ancestry,
+      class: characterData.class,
+      community: characterData.community,
+      level: characterData.level || 1,
+      experience: characterData.experience || 0,
+      agility: characterData.agility || 0,
+      strength: characterData.strength || 0,
+      finesse: characterData.finesse || 0,
+      instinct: characterData.instinct || 0,
+      presence: characterData.presence || 0,
+      knowledge: characterData.knowledge || 0,
+      hit_points_current: characterData.hp || 6,
+      hit_points_max: characterData.hp || 6,
+      stress_current: characterData.stress || 0,
+      stress_max: characterData.stress || 6,
+      hope_tokens: characterData.hope || 0,
+      fear_tokens: characterData.fear || 0,
+      domains: characterData.domains || [],
+      experiences: characterData.experiences || [],
+      primary_weapon: characterData.primary_weapon || null,
+      armor: characterData.armor || null,
+      accessories: characterData.accessories || null
+    };
+    
+    const characterId = await supabaseStorage.storeCharacter(sessionId, dbCharacterData, campaignId);
+    console.log('✅ Character stored with ID:', characterId);
+    
+    // Parse and store inventory items from accessories
+    if (accessories) {
+      const inventoryItems = [];
+      
+      // Split accessories by comma and process each item
+      const accessoryList = accessories.split(',').map(item => item.trim());
+      
+      for (const item of accessoryList) {
+        if (item.toLowerCase().includes('potion')) {
+          inventoryItems.push({
+            name: 'Health Potion',
+            quantity: 1,
+            type: 'Consumable',
+            description: item
+          });
+        } else if (item.toLowerCase().includes('torch')) {
+          inventoryItems.push({
+            name: 'Torch',
+            quantity: 1,
+            type: 'Tool',
+            description: item
+          });
+        } else if (item.toLowerCase().includes('rope')) {
+          inventoryItems.push({
+            name: 'Rope',
+            quantity: 1,
+            type: 'Tool',
+            description: item
+          });
+        } else if (item.toLowerCase().includes('compass')) {
+          inventoryItems.push({
+            name: 'Compass',
+            quantity: 1,
+            type: 'Tool',
+            description: item
+          });
+        } else {
+          // Generic item
+          inventoryItems.push({
+            name: item,
+            quantity: 1,
+            type: 'Misc',
+            description: item
+          });
+        }
+      }
+      
+      // Add primary weapon and armor to inventory
+      if (primaryWeapon) {
+        inventoryItems.push({
+          name: primaryWeapon,
+          quantity: 1,
+          type: 'Weapon',
+          description: 'Primary weapon'
+        });
+      }
+      
+      if (armor) {
+        inventoryItems.push({
+          name: armor,
+          quantity: 1,
+          type: 'Armor',
+          description: 'Armor'
+        });
+      }
+      
+      // Add currency
+      if (currency) {
+        inventoryItems.push({
+          name: 'Gold Coins',
+          quantity: 150, // Default amount
+          type: 'Currency',
+          description: currency
+        });
+      }
+      
+      // Store inventory items
+      for (const item of inventoryItems) {
+        await supabaseStorage.storeInventoryItem(sessionId, characterId, item);
+      }
+      
+      console.log(`✅ Stored ${inventoryItems.length} inventory items`);
+    }
+    
+    // Create campaign state record
+    await supabaseStorage.storeCampaignState(campaignId, 'phase1_setup', sessionId, null, null);
+    console.log('✅ Campaign state created');
+    
+    return {
+      success: true,
+      campaignId,
+      characterId
+    };
+    
+  } catch (error) {
+    console.error('❌ Error extracting and storing game data:', error);
+    throw error;
+  }
 }
 
 /**
@@ -288,6 +594,7 @@ function buildPhase1ContextString(campaignData, characterData, conversationHisto
 // Store active chat sessions and cached content
 const chatSessions = new Map();
 const cachedContentSessions = new Map();
+const seededSessions = new Set(); // Track which sessions have been auto-seeded
 
 // Initialize new services
 const supabaseStorage = new SupabaseStorage();
@@ -436,6 +743,41 @@ router.post('/send-message', async (req, res) => {
       sessionSeedData.set(sessionId, message);
     }
 
+    // Auto-seed new sessions with Daggerheart rulebook
+    if (!seededSessions.has(sessionId)) {
+      const autoSeeder = new AutoSeeder();
+      try {
+        console.log('🌱 Auto-seeding session with Daggerheart rulebook...');
+        const seedingResult = await autoSeeder.createSeedingPrompt(sessionId);
+        
+        if (seedingResult.success) {
+          console.log('🌱 Sending rulebook seed data to AI...');
+          console.log(`📚 Rulebook length: ${seedingResult.rulebookLength} characters`);
+          
+          // Send the seeding prompt to the AI
+          const seedResponse = await chat.sendMessage({
+            message: seedingResult.prompt
+          });
+          
+          console.log('🌱 Auto-seeding completed successfully');
+          console.log('🌱 AI response length:', seedResponse.text?.length || 0);
+          
+          // Mark session as seeded
+          sessionSeedData.set(sessionId, seedingResult.prompt);
+          seededSessions.add(sessionId);
+          
+          console.log('🌱 Session marked as seeded:', sessionId);
+        } else {
+          console.error('❌ Auto-seeding failed:', seedingResult.error);
+        }
+      } catch (error) {
+        console.error('❌ Error during auto-seeding:', error);
+        // Continue with normal flow even if seeding fails
+      }
+    } else {
+      console.log('🌱 Session already seeded, skipping auto-seeding');
+    }
+
     // Track conversation history
     const messageType = conversationManager.detectMessageType(message, true);
     conversationManager.addMessage(sessionId, 'user', message, messageType);
@@ -510,6 +852,14 @@ router.post('/send-message', async (req, res) => {
         console.log('--- START CHARACTER RESPONSE ---');
         console.log(responseText);
         console.log('--- END CHARACTER RESPONSE ---');
+      }
+      
+      // First, try to extract and store campaign and character data from the conversation
+      try {
+        await extractAndStoreGameData(sessionId, responseText);
+      } catch (dataError) {
+        console.error('❌ Error extracting game data:', dataError);
+        console.warn('⚠️ Continuing without storing game data');
       }
       
     // Additional debug for message type detection
@@ -688,7 +1038,10 @@ function getPhase1SystemInstructions() {
         <directive id="game_flow">Combat is strictly turn-based; only one actor acts at a time. New game sessions must begin with campaign setup, then character creation.</directive>
         <directive id="ascii_map_limit">The ASCII Map will have a maximum of 600 characters If the location requires and ascii map of more than 600 characters either scale map down to fit within the limit or notify that the current location is too large for a map.</directive>
         <directive id="no_thought_process_output">CRITICAL: NEVER include your internal thought process, reasoning, or analysis in your response to the user. The thought process section is for your internal use only and must be completely stripped from all user-facing output. Do not include HTML comments, thought process blocks, or any internal reasoning in your responses.</directive>
+        <directive id="no_html_formatting">CRITICAL: NEVER use HTML tags, tables, or any HTML formatting in your responses. Use only plain text with the specified tag format (e.g., **[LOCATION]**, **[DESCRIPTION]**). Present lists and structured data as plain text, not HTML tables.</directive>
         <directive id="unclear_input_handling">If you cannot understand or interpret the user's input clearly, respond with: "I couldn't understand that. Could you please try again or be more specific?"</directive>
+        <directive id="common_commands">Common game commands include: "look", "look around", "examine [object]", "inventory", "stats", "move [direction]", "talk to [npc]", "attack [target]", "use [item]", "equip [item]", "rest", "save", "help". Always try to interpret player intent from these common patterns.</directive>
+        <directive id="command_interpretation">When a player says "look at [something]", "examine [something]", or "describe [something]", interpret this as a request to examine and describe that object or person in detail. Always provide a detailed description and include [IMAGE_GENERATION_TRIGGER] tags when describing characters, locations, or significant objects.</directive>
         <directive id="character_generation_flow">When a user requests character generation (e.g., "generate entire character", "create character", "yes generate character"), IMMEDIATELY proceed to generate a complete character with all required tags, stats, equipment, and inventory. Do not ask for confirmation or additional input.</directive>
 
     </critical_directives>
@@ -900,7 +1253,7 @@ async function transitionToPhase2(phase1SessionId) {
     conversationManager.transferHistory(phase1SessionId, phase2SessionId, ['seed_data']);
     
     // 8. Store campaign state with phase tracking
-    await supabaseStorage.storeCampaignState(phase1SessionId, campaignId, 'phase2_adventure', phase1SessionId, phase2SessionId, cachedContent.name);
+    await supabaseStorage.storeCampaignState(campaignId, 'phase2_adventure', phase1SessionId, phase2SessionId, cachedContent.name);
     console.log('🗄️ Storing campaign state for phase: phase2_adventure');
     console.log('✅ Campaign state stored');
     
@@ -999,13 +1352,130 @@ router.post('/transition-to-phase2', async (req, res) => {
 });
 
 /**
+ * Generate images using current LLM model
+ */
+router.post('/generate-images-llm', async (req, res) => {
+  try {
+    console.log('🎨 LLM IMAGE GENERATION: Starting request');
+    console.log('📨 Request body:', JSON.stringify(req.body, null, 2));
+    
+    const { triggers, sessionId } = req.body;
+    
+    if (!triggers || !Array.isArray(triggers) || triggers.length === 0) {
+      console.log('❌ No image triggers provided');
+      return res.status(400).json({
+        success: false,
+        message: 'No image triggers provided'
+      });
+    }
+
+    console.log(`🎨 Generating images for ${triggers.length} triggers using LLM`);
+    
+    const imageResults = [];
+
+    // Generate images for each trigger using the current LLM
+    for (const trigger of triggers) {
+      try {
+        console.log(`🎨 Processing trigger: ${trigger.type} - ${trigger.description}`);
+        
+        // Use the actual image generation service
+        const imageGenerator = new ImageGenerator();
+        
+        // Generate image using the proper image generation service
+        console.log(`🎨 Calling ImageGenerator.generateImage for trigger:`, trigger);
+        const imageResult = await imageGenerator.generateImage(trigger);
+        
+        console.log(`🎨 Image generation result for ${trigger.type}:`, {
+          success: imageResult.success,
+          hasImageData: !!imageResult.imageData,
+          dataLength: imageResult.imageData ? imageResult.imageData.length : 0,
+          mimeType: imageResult.mimeType,
+          error: imageResult.error
+        });
+        
+        if (imageResult.success) {
+          console.log(`🎨 Image generated successfully for ${trigger.type}`);
+        } else {
+          console.log(`❌ Image generation failed for ${trigger.type}:`, imageResult.error);
+        }
+
+        imageResults.push(imageResult);
+        console.log(`🎨 LLM Image result for ${trigger.type}:`, {
+          success: imageResult.success,
+          hasImageData: !!imageResult.imageData,
+          method: imageResult.method
+        });
+
+      } catch (error) {
+        console.error('❌ Error processing image trigger with LLM:', error);
+        imageResults.push({
+          success: false,
+          error: error.message,
+          trigger: trigger,
+          method: 'llm_generated'
+        });
+      }
+    }
+
+    const successfulImages = imageResults.filter(r => r.success).length;
+    console.log(`🎨 Generated ${successfulImages}/${imageResults.length} images successfully using LLM`);
+
+    const response = {
+      success: true,
+      images: imageResults,
+      generated: successfulImages,
+      total: imageResults.length,
+      method: 'llm_generated'
+    };
+
+    console.log('🎨 LLM IMAGE GENERATION: Sending response');
+    console.log('🎨 Response structure:', {
+      success: response.success,
+      imageCount: response.images ? response.images.length : 0,
+      total: response.total
+    });
+    
+    // Ensure response is always JSON
+    if (!res.headersSent) {
+      res.json(response);
+    } else {
+      console.error('❌ Headers already sent, cannot send JSON response');
+    }
+
+  } catch (error) {
+    console.error('❌ LLM Image generation error:', error);
+    console.error('❌ Error stack:', error.stack);
+    
+    // Ensure we always return JSON, even on error
+    try {
+      console.log('🎨 Sending error response as JSON');
+      res.status(500).json({
+        success: false,
+        message: 'Error generating images with LLM',
+        error: error.message,
+        images: []
+      });
+    } catch (jsonError) {
+      console.error('❌ Failed to send JSON error response:', jsonError);
+      // Last resort - send plain text but log it
+      console.log('🎨 Sending plain text error response');
+      res.status(500).send('Internal Server Error');
+    }
+  }
+});
+
+/**
  * Generate images for IMAGE_GENERATION_TRIGGER tags
  */
 router.post('/generate-images', async (req, res) => {
   try {
+    console.log('🎨 IMAGE GENERATION API: Starting request');
+    console.log('📨 Request body:', JSON.stringify(req.body, null, 2));
+    
     const { triggers, sessionId } = req.body;
     
     if (!triggers || !Array.isArray(triggers) || triggers.length === 0) {
+      console.log('❌ No image triggers provided');
       return res.status(400).json({
         success: false,
         message: 'No image triggers provided'
@@ -1022,6 +1492,11 @@ router.post('/generate-images', async (req, res) => {
       try {
         console.log(`🎨 Processing trigger: ${trigger.type} - ${trigger.description}`);
         const imageResult = await imageGenerator.generateImage(trigger);
+        console.log(`🎨 Image result for ${trigger.type}:`, {
+          success: imageResult.success,
+          hasImageData: !!imageResult.imageData,
+          error: imageResult.error
+        });
         imageResults.push(imageResult);
       } catch (error) {
         console.error('❌ Error processing image trigger:', error);
@@ -1033,21 +1508,175 @@ router.post('/generate-images', async (req, res) => {
       }
     }
 
-    console.log(`🎨 Generated ${imageResults.filter(r => r.success).length}/${imageResults.length} images successfully`);
+    const successfulImages = imageResults.filter(r => r.success).length;
+    console.log(`🎨 Generated ${successfulImages}/${imageResults.length} images successfully`);
 
-    res.json({
+    const response = {
       success: true,
       images: imageResults,
-      generated: imageResults.filter(r => r.success).length,
+      generated: successfulImages,
       total: imageResults.length
-    });
+    };
+
+    console.log('🎨 IMAGE GENERATION API: Sending response');
+    res.json(response);
 
   } catch (error) {
     console.error('❌ Image generation error:', error);
+    console.error('❌ Error stack:', error.stack);
+    
+    // Ensure we always return JSON, even on error
+    try {
+      res.status(500).json({
+        success: false,
+        message: 'Error generating images',
+        error: error.message
+      });
+    } catch (jsonError) {
+      console.error('❌ Failed to send JSON error response:', jsonError);
+      res.status(500).send('Internal Server Error');
+    }
+  }
+});
+
+/**
+ * Check seeding status for a session
+ */
+router.get('/seeding-status/:sessionId', (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    
+    const isSeeded = seededSessions.has(sessionId);
+    const hasSeedData = sessionSeedData.has(sessionId);
+    const hasChatSession = chatSessions.has(sessionId);
+    const sessionPhase = sessionPhases.get(sessionId);
+    
+    res.json({
+      success: true,
+      sessionId: sessionId,
+      isSeeded: isSeeded,
+      hasSeedData: hasSeedData,
+      hasChatSession: hasChatSession,
+      sessionPhase: sessionPhase,
+      totalSeededSessions: seededSessions.size,
+      totalActiveSessions: chatSessions.size
+    });
+  } catch (error) {
+    console.error('❌ Error checking seeding status:', error);
     res.status(500).json({
       success: false,
-      message: 'Error generating images',
+      message: 'Error checking seeding status',
       error: error.message
+    });
+  }
+});
+
+// Get character data by session ID
+router.get('/character/:sessionId', async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    console.log('🔍 API: Fetching character for session:', sessionId);
+    
+    const character = await supabaseStorage.getCharacterBySessionId(sessionId);
+    
+    if (!character) {
+      return res.status(404).json({
+        success: false,
+        message: 'Character not found for this session'
+      });
+    }
+
+    res.json({
+      success: true,
+      character
+    });
+  } catch (error) {
+    console.error('❌ Error fetching character:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching character data',
+      error: error.message
+    });
+  }
+});
+
+// Get character inventory by session ID
+router.get('/inventory/:sessionId', async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    console.log('🔍 API: Fetching inventory for session:', sessionId);
+    
+    const inventoryData = await supabaseStorage.getCharacterInventoryBySessionId(sessionId);
+    
+    res.json({
+      success: true,
+      ...inventoryData
+    });
+  } catch (error) {
+    console.error('❌ Error fetching inventory:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching inventory data',
+      error: error.message
+    });
+  }
+});
+
+// Get character stats by session ID
+router.get('/stats/:sessionId', async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+    console.log('🔍 API: Fetching stats for session:', sessionId);
+    
+    const statsData = await supabaseStorage.getCharacterStatsBySessionId(sessionId);
+    
+    if (!statsData) {
+      return res.status(404).json({
+        success: false,
+        message: 'Character stats not found for this session'
+      });
+    }
+
+    res.json({
+      success: true,
+      ...statsData
+    });
+  } catch (error) {
+    console.error('❌ Error fetching stats:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error fetching character stats',
+      error: error.message
+    });
+  }
+});
+
+// Get domain details by name
+router.get('/domain/:domainName', async (req, res) => {
+  try {
+    const { domainName } = req.params;
+    console.log('🔍 API: Fetching domain details for:', domainName);
+    
+    const domainDetails = await supabaseStorage.getDomainDetails(domainName);
+    
+    if (domainDetails.success) {
+      console.log('✅ Domain details fetched for:', domainName);
+      res.json({
+        success: true,
+        domain: domainDetails.domain
+      });
+    } else {
+      console.log('❌ Failed to fetch domain details:', domainDetails.message);
+      res.status(404).json({
+        success: false,
+        message: domainDetails.message || 'Domain not found'
+      });
+    }
+  } catch (error) {
+    console.error('❌ Error fetching domain details:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error'
     });
   }
 });

@@ -184,3 +184,4 @@ const ImageDisplay: React.FC<ImageDisplayProps> = ({
 };
 
 export default ImageDisplay;
+

@@ -86,3 +86,4 @@ export function formatImageTrigger(trigger: ImageTrigger): string {
 export function hasImageTriggers(content: string): boolean {
   return parseImageTriggers(content).length > 0;
 }
+

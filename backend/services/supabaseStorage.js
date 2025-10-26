@@ -67,12 +67,17 @@ class SupabaseStorage {
           instinct: characterData.instinct || 0,
           presence: characterData.presence || 0,
           knowledge: characterData.knowledge || 0,
-          hit_points_current: characterData.hitPoints || 6,
-          hit_points_max: characterData.hitPoints || 6,
-          stress_current: characterData.stress || 0,
-          stress_max: 6,
-          hope_tokens: characterData.hopeTokens || 2,
-          fear_tokens: characterData.fearTokens || 0,
+          hit_points_current: characterData.hit_points_current || 6,
+          hit_points_max: characterData.hit_points_max || 6,
+          stress_current: characterData.stress_current || 0,
+          stress_max: characterData.stress_max || 6,
+          hope_tokens: characterData.hope_tokens || 2,
+          fear_tokens: characterData.fear_tokens || 0,
+          domains: characterData.domains || [],
+          experiences: characterData.experiences || [],
+          primary_weapon: characterData.primary_weapon || null,
+          armor: characterData.armor || null,
+          accessories: characterData.accessories || null,
           is_active: true
         })
         .select()
@@ -91,6 +96,29 @@ class SupabaseStorage {
       // Store inventory if provided
       if (characterData.inventory) {
         await this.storeCharacterInventory(data.id, characterData.inventory);
+      }
+
+      // Link character to campaign if campaignId is provided
+      if (campaignId) {
+        try {
+          const { error: playerError } = await this.supabase
+            .from('campaign_players')
+            .insert({
+              campaign_id: campaignId,
+              character_id: data.id,
+              current_location: 'starting_location',
+              chapter_progress: 1,
+              is_online: true
+            });
+
+          if (playerError) {
+            console.warn('⚠️ Could not link character to campaign:', playerError);
+          } else {
+            console.log('✅ Character linked to campaign:', campaignId);
+          }
+        } catch (linkError) {
+          console.warn('⚠️ Error linking character to campaign:', linkError);
+        }
       }
 
       console.log('✅ Character stored with ID:', data.id);
@@ -201,7 +229,7 @@ class SupabaseStorage {
   /**
    * Store campaign state with phase tracking
    */
-  async storeCampaignState(sessionId, campaignId, phase, phase1SessionId = null, phase2SessionId = null, cachedContentName = null) {
+  async storeCampaignState(campaignId, phase, phase1SessionId = null, phase2SessionId = null, cachedContentName = null) {
     try {
       console.log('🗄️ Storing campaign state for phase:', phase);
       
@@ -739,14 +767,16 @@ class SupabaseStorage {
         .from('campaign_state')
         .select('*')
         .or(`phase1_session_id.eq.${sessionId},phase2_session_id.eq.${sessionId}`)
-        .single();
+        .order('updated_at', { ascending: false })
+        .limit(1);
 
       if (error) {
         console.error('❌ Error getting campaign state:', error);
         throw error;
       }
 
-      return data;
+      // Return the first (most recent) record or null if none found
+      return data && data.length > 0 ? data[0] : null;
     } catch (error) {
       console.error('❌ Error getting campaign state:', error);
       throw error;
@@ -826,6 +856,304 @@ class SupabaseStorage {
     } catch (error) {
       console.error('❌ Error updating character stats:', error);
       throw error;
+    }
+  }
+
+  /**
+   * Get character data by session ID
+   */
+  async getCharacterBySessionId(sessionId) {
+    try {
+      console.log('🔍 Fetching character for session:', sessionId);
+      
+      // First get the campaign state to find the character
+      const campaignState = await this.getCampaignState(sessionId);
+      if (!campaignState) {
+        console.log('❌ No campaign state found for session:', sessionId);
+        return null;
+      }
+
+      // Get campaign to find the character
+      const campaign = await this.getCampaign(campaignState.campaign_id);
+      if (!campaign) {
+        console.log('❌ No campaign found for campaign state');
+        return null;
+      }
+
+      // Find the character associated with this campaign
+      // Since campaigns don't have a direct character_id, we need to find the character
+      // that was created for this session by looking at the most recent character
+      // associated with this campaign through campaign_players table
+      const { data: campaignPlayer, error: playerError } = await this.supabase
+        .from('campaign_players')
+        .select('character_id')
+        .eq('campaign_id', campaign.id)
+        .order('joined_at', { ascending: false })
+        .limit(1)
+        .single();
+
+      if (playerError || !campaignPlayer) {
+        console.log('❌ No campaign player found, trying direct character lookup');
+        // Fallback: get the most recent character (this is a temporary solution)
+        const { data: characterData, error } = await this.supabase
+          .from('characters')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+
+        if (error) {
+          console.error('❌ Error fetching character by session:', error);
+          return null;
+        }
+
+        console.log('✅ Character fetched for session (fallback):', sessionId);
+        return characterData;
+      }
+
+      // Get the character from the campaign player
+      const { data: characterData, error } = await this.supabase
+        .from('characters')
+        .select(`
+          *,
+          character_inventory (
+            *,
+            items (*)
+          )
+        `)
+        .eq('id', campaignPlayer.character_id)
+        .single();
+
+      if (error) {
+        console.error('❌ Error fetching character by session:', error);
+        return null;
+      }
+
+      console.log('✅ Character fetched for session:', sessionId);
+      return characterData;
+    } catch (error) {
+      console.error('❌ SupabaseStorage.getCharacterBySessionId error:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Get character inventory by session ID
+   */
+  async getCharacterInventoryBySessionId(sessionId) {
+    try {
+      console.log('🔍 Fetching inventory for session:', sessionId);
+      
+      const character = await this.getCharacterBySessionId(sessionId);
+      if (!character) {
+        console.log('❌ No character found for session:', sessionId);
+        return { inventory: [], equipped: {} };
+      }
+
+      // Create inventory based on character equipment with database lookups
+      const inventoryItems = [];
+      
+      // Helper function to fetch item details from database
+      const fetchItemDetails = async (itemName, itemType) => {
+        try {
+          const { data: item, error } = await this.supabase
+            .from('items')
+            .select('*')
+            .eq('name', itemName)
+            .single();
+          
+          if (error || !item) {
+            console.log(`⚠️ Item "${itemName}" not found in database, using basic info`);
+            return {
+              name: itemName,
+              type: itemType,
+              description: `${itemType} item`,
+              properties: {}
+            };
+          }
+          
+          return item;
+        } catch (err) {
+          console.log(`⚠️ Error fetching item "${itemName}":`, err.message);
+          return {
+            name: itemName,
+            type: itemType,
+            description: `${itemType} item`,
+            properties: {}
+          };
+        }
+      };
+      
+      // Add primary weapon if available
+      if (character.primary_weapon) {
+        const weaponDetails = await fetchItemDetails(character.primary_weapon, 'primary_weapon');
+        inventoryItems.push({
+          id: 'primary_weapon',
+          name: weaponDetails.name,
+          type: weaponDetails.type,
+          description: weaponDetails.description,
+          properties: weaponDetails.properties,
+          quantity: 1
+        });
+      }
+      
+      // Add armor if available
+      if (character.armor) {
+        const armorDetails = await fetchItemDetails(character.armor, 'armor');
+        inventoryItems.push({
+          id: 'armor',
+          name: armorDetails.name,
+          type: armorDetails.type,
+          description: armorDetails.description,
+          properties: armorDetails.properties,
+          quantity: 1
+        });
+      }
+      
+      // Add accessories if available
+      if (character.accessories) {
+        const accessories = character.accessories.split(',').map(item => item.trim());
+        for (let index = 0; index < accessories.length; index++) {
+          const item = accessories[index];
+          if (item) {
+            const accessoryDetails = await fetchItemDetails(item, 'item');
+            inventoryItems.push({
+              id: `accessory_${index}`,
+              name: accessoryDetails.name,
+              type: accessoryDetails.type,
+              description: accessoryDetails.description,
+              properties: accessoryDetails.properties,
+              quantity: 1
+            });
+          }
+        }
+      }
+
+      // Process equipped items
+      const equipped = {
+        primary_weapon: inventoryItems.find(item => item.id === 'primary_weapon') || null,
+        secondary_weapon: null, // Not implemented in current schema
+        armor: inventoryItems.find(item => item.id === 'armor') || null
+      };
+
+      console.log('✅ Inventory fetched for session:', sessionId);
+      return { inventory: inventoryItems, equipped };
+    } catch (error) {
+      console.error('❌ SupabaseStorage.getCharacterInventoryBySessionId error:', error);
+      return { inventory: [], equipped: {} };
+    }
+  }
+
+  /**
+   * Get character stats by session ID
+   */
+  async getCharacterStatsBySessionId(sessionId) {
+    try {
+      console.log('🔍 Fetching character stats for session:', sessionId);
+      
+      const character = await this.getCharacterBySessionId(sessionId);
+      if (!character) {
+        console.log('❌ No character found for session:', sessionId);
+        return null;
+      }
+
+      // Get campaign data
+      const campaignState = await this.getCampaignState(sessionId);
+      const campaign = campaignState ? await this.getCampaign(campaignState.campaign_id) : null;
+
+      const stats = {
+        character: {
+          id: character.id,
+          name: character.name,
+          level: character.level,
+          class: character.class,
+          ancestry: character.ancestry,
+          community: character.community,
+          hp: character.hit_points_current,
+          maxHp: character.hit_points_max,
+          stress: character.stress_current,
+          maxStress: character.stress_max,
+          hope: character.hope_tokens,
+          fear: character.fear_tokens,
+          agility: character.agility,
+          strength: character.strength,
+          finesse: character.finesse,
+          instinct: character.instinct,
+          presence: character.presence,
+          knowledge: character.knowledge,
+          domains: character.domains || [],
+          experiences: character.experiences || []
+        },
+        campaign: campaign ? {
+          id: campaign.id,
+          name: campaign.title,
+          current_chapter: campaign.current_chapter,
+          total_chapters: campaign.total_chapters,
+          story_length: campaign.story_length
+        } : null
+      };
+
+      console.log('✅ Character stats fetched for session:', sessionId);
+      return stats;
+    } catch (error) {
+      console.error('❌ SupabaseStorage.getCharacterStatsBySessionId error:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Store inventory item for a character
+   * Note: This method is disabled because the character_inventory table
+   * requires item_id references to the items table, not direct item storage
+   */
+  async storeInventoryItem(sessionId, characterId, itemData) {
+    try {
+      console.log('🗄️ Skipping inventory item storage (schema mismatch):', itemData);
+      console.log('ℹ️ Character inventory table requires item_id references to items table');
+      console.log('ℹ️ Direct item storage not supported in current schema');
+      
+      // Return a mock ID to prevent errors
+      return 'inventory-disabled-' + Date.now();
+    } catch (error) {
+      console.error('❌ SupabaseStorage.storeInventoryItem error:', error);
+      throw error;
+    }
+  }
+
+  async getDomainDetails(domainName) {
+    try {
+      console.log('🔍 Fetching domain details for:', domainName);
+      
+      const { data: domain, error } = await this.supabase
+        .from('domains')
+        .select('*')
+        .eq('name', domainName)
+        .single();
+
+      if (error) {
+        console.log('❌ Error fetching domain:', error);
+        return { success: false, message: 'Domain not found' };
+      }
+
+      if (!domain) {
+        console.log('❌ No domain found with name:', domainName);
+        return { success: false, message: 'Domain not found' };
+      }
+
+      console.log('✅ Domain details fetched for:', domainName);
+      return {
+        success: true,
+        domain: {
+          name: domain.name,
+          description: domain.description,
+          domain_type: domain.domain_type,
+          level_requirement: domain.level_requirement,
+          effects: domain.effects
+        }
+      };
+    } catch (error) {
+      console.error('❌ SupabaseStorage.getDomainDetails error:', error);
+      return { success: false, message: error.message };
     }
   }
 }
