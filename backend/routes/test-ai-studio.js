@@ -198,17 +198,27 @@ async function extractAndStoreGameData(sessionId, responseText) {
     const domainsMatch = responseText.match(/\*\*\[CHARACTER_DOMAIN_CARDS\]\*\*:\s*([\s\S]*?)(?=\*\*\[|$)/);
     const domains = domainsMatch ? domainsMatch[1].trim().split('\n').map(d => d.trim()).filter(d => d) : [];
     
-    // Parse domains - handle comma-separated domains in single lines
-    const parsedDomains = [];
-    domains.forEach(domainLine => {
-      if (domainLine.includes(',')) {
-        // Split by comma and clean up each domain
-        const splitDomains = domainLine.split(',').map(d => d.trim()).filter(d => d);
-        parsedDomains.push(...splitDomains);
-      } else {
-        parsedDomains.push(domainLine);
-      }
-    });
+        // Parse domains - handle comma-separated domains in single lines
+        const parsedDomains = [];
+        domains.forEach(domainLine => {
+          if (domainLine.includes(',')) {
+            // Split by comma and clean up each domain
+            const splitDomains = domainLine.split(',').map(d => d.trim()).filter(d => d);
+            parsedDomains.push(...splitDomains);
+          } else {
+            parsedDomains.push(domainLine);
+          }
+        });
+
+        // Clean up domain names - remove quotes and extra spaces
+        const cleanedDomains = parsedDomains.map(domain => {
+          return domain
+            .replace(/^["']+|["']+$/g, '') // Remove leading/trailing quotes
+            .replace(/^["']+["']+/g, '') // Remove multiple quotes
+            .trim() // Remove extra spaces
+            .replace(/^["']+/, '') // Remove any remaining leading quotes
+            .replace(/["']+$/, ''); // Remove any remaining trailing quotes
+        }).filter(domain => domain.length > 0);
     
     const experiencesMatch = responseText.match(/\*\*\[CHARACTER_EXPERIENCES\]\*\*:\s*([\s\S]*?)(?=\*\*\[|$)/);
     const experiences = experiencesMatch ? experiencesMatch[1].trim().split('\n').map(e => e.trim()).filter(e => e) : [];
@@ -263,7 +273,7 @@ async function extractAndStoreGameData(sessionId, responseText) {
       armor: armor,
       accessories: accessories,
       currency: currency,
-      domains: parsedDomains,
+      domains: cleanedDomains,
       experiences: parsedExperiences
     };
     
@@ -286,7 +296,7 @@ async function extractAndStoreGameData(sessionId, responseText) {
       armor: armor,
       accessories: accessories,
       currency: currency,
-      domains: parsedDomains,
+      domains: cleanedDomains,
       experiences: parsedExperiences
     });
     

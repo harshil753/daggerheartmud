@@ -326,23 +326,23 @@ INSERT INTO subclasses (class_id, name, description, level_requirement, features
 -- ============================================================================
 INSERT INTO domains (name, description, domain_type, level_requirement, effects) VALUES
 -- Core Daggerheart Domains
-('Arcana', 'The domain of innate and instinctual magic. Those who choose this path tap into the raw, enigmatic forces of the realms to manipulate both their own energy and the elements.', 'hope', 1, '{"volatile_magic": "Spend 3 Hope to reroll any number of your damage dice on an attack that deals magic damage", "spells": ["Chain Lightning", "Premonition", "Volatile Blast"]}'),
+('Arcana', 'The domain of innate and instinctual magic. Those who choose this path tap into the raw, enigmatic forces of the realms to manipulate both their own energy and the elements.', 'hope', 1, '{"volatile_magic": "Spend 3 Hope to reroll any number of your damage dice on an attack that deals magic damage", "spells": ["Rune Ward", "Unleash Chaos", "Wall Walk", "Cinder Grasp", "Floating Eye", "Counterspell", "Flight", "Blink Out", "Preservation Blast", "Chain Lightning", "Premonition", "Rift Walker", "Telekinesis", "Arcana-Touched", "Cloaking Blast", "Arcane Reflection", "Confusing Aura", "Earthquake", "Sensory Projection", "Adjust Reality", "Falling Sky"]}'),
 
-('Blade', 'The domain of weapon mastery. Whether by steel, bow, or perhaps a more specialized arm, those who follow this path have the skill to cut short the lives of others.', 'hope', 1, '{"weapon_mastery": "Advantage on attack rolls with weapons", "spells": ["Blade Dance", "Weapon Bond", "Precise Strike"]}'),
+('Blade', 'The domain of weapon mastery. Whether by steel, bow, or perhaps a more specialized arm, those who follow this path have the skill to cut short the lives of others.', 'hope', 1, '{"weapon_mastery": "Advantage on attack rolls with weapons", "spells": ["Get Back Up", "Not Good Enough", "Whirlwind", "A Soldier''s Bond", "Reckless", "Scramble", "Versatile Fighter", "Deadly Focus", "Fortified Armor", "Champion''s Edge", "Vitality", "Battle-Hardened", "Rage Up", "Blade-Touched", "Glancing Blow", "Battle Cry", "Frenzy", "Gore and Glory", "Reaper''s Strike", "Battle Monster", "Onslaught"]}'),
 
-('Bone', 'The domain of tactics and the body. Practitioners of this domain have an uncanny control over their own physical abilities and an eye for predicting the behaviors of others in combat.', 'hope', 1, '{"tactical_mind": "Advantage on tactical rolls", "spells": ["Body Bash", "Tactical Strike", "Combat Reflexes"]}'),
+('Bone', 'The domain of tactics and the body. Practitioners of this domain have an uncanny control over their own physical abilities and an eye for predicting the behaviors of others in combat.', 'hope', 1, '{"tactical_mind": "Advantage on tactical rolls", "spells": ["Deft Maneuvers", "I See It Coming", "Untouchable", "Ferocity", "Strategic Approach", "Brace", "Tactician", "Boost", "Redirect", "Know Thy Enemy", "Signature Move", "Rapid Riposte", "Recovery", "Bone-Touched", "Cruel Precision", "Breaking Blow", "Wrangle", "On the Brink", "Splintering Strike", "Deathrun", "Swift Step"]}'),
 
-('Codex', 'The domain of intensive magical study. Those who seek magical knowledge turn to the equations of power recorded in books, written on scrolls, etched into walls, or tattooed on bodies.', 'hope', 1, '{"scholarly_magic": "Advantage on magical research", "spells": ["Arcane Knowledge", "Spell Research", "Magical Theory"]}'),
+('Codex', 'The domain of intensive magical study. Those who seek magical knowledge turn to the equations of power recorded in books, written on scrolls, etched into walls, or tattooed on bodies.', 'hope', 1, '{"scholarly_magic": "Advantage on magical research", "spells": ["Book of Ava", "Book of Illiat", "Book of Tyfar", "Book of Sitil", "Book of Vagras", "Book of Korvax", "Book of Norai", "Book of Exota", "Book of Gryn", "Manifest Wall", "Teleport", "Banish", "Sigil of Retribution", "Book of Homet", "Codex-Touched", "Book of Vyola", "Safe Haven", "Book of Ronin", "Disintegration Wave", "Book of Yarrow", "Transcendent Union"]}'),
 
-('Grace', 'The domain of charisma. Through rapturous storytelling, charming spells, or a shroud of lies, those who channel this power define the realities of their adversaries, bending perception to their will.', 'hope', 1, '{"charismatic": "Advantage on social rolls", "spells": ["Charm Person", "Suggestion", "Mass Charm"]}'),
+('Grace', 'The domain of charisma. Through rapturous storytelling, charming spells, or a shroud of lies, those who channel this power define the realities of their adversaries, bending perception to their will.', 'hope', 1, '{"charismatic": "Advantage on social rolls", "spells": ["Deft Deceiver", "Enrapture", "Inspirational Words", "Tell No Lies", "Troublemaker", "Hypnotic Shimmer", "Invisibility", "Soothing Speech", "Through Your Eyes", "Thought Delver", "Words of Discord", "Never Upstaged", "Share the Burden", "Endless Charisma", "Grace-Touched", "Astral Projection", "Mass Enrapture", "Copycat", "Master of the Craft", "Encore", "Notorious"]}'),
 
-('Midnight', 'The domain of shadows and secrecy. Whether by clever tricks, deft magic, or the cloak of night, those who channel these forces practice the art of obscurity and can uncover sequestered treasures.', 'hope', 1, '{"shadow_magic": "Can become invisible in shadows", "spells": ["Shadow Step", "Dark Cloud", "Shadow Strike"]}'),
+('Midnight', 'The domain of shadows and secrecy. Whether by clever tricks, deft magic, or the cloak of night, those who channel these forces practice the art of obscurity and can uncover sequestered treasures.', 'hope', 1, '{"shadow_magic": "Can become invisible in shadows", "spells": ["Pick and Pull", "Rain of Blades", "Uncanny Disguise", "Midnight Spirit", "Shadowbind", "Chokehold", "Veil of Night", "Stealth Expertise", "Glyph of Nightfall", "Hush", "Phantom Retreat", "Dark Whispers", "Mass Disguise", "Midnight-Touched", "Vanishing Dodge", "Shadowhunter", "Spellcharge", "Night Terror", "Twilight Toll", "Eclipse", "Specter of the Dark"]}'),
 
-('Sage', 'The domain of the natural world. Those who walk this path tap into the unfettered power of the earth and its creatures to unleash raw magic.', 'hope', 1, '{"nature_magic": "Can communicate with animals", "spells": ["Healing Field", "Entangle", "Speak with Animals"]}'),
+('Sage', 'The domain of the natural world. Those who walk this path tap into the unfettered power of the earth and its creatures to unleash raw magic.', 'hope', 1, '{"nature_magic": "Can communicate with animals", "spells": ["Gifted Tracker", "Nature''s Tongue", "Vicious Entangle", "Conjure Swarm", "Natural Familiar", "Corrosive Projectile", "Towering Stalk", "Death Grip", "Healing Field", "Thorn Skin", "Wild Fortress", "Conjured Steeds", "Forager", "Sage-Touched", "Wild Surge", "Forest Sprites", "Rejuvenation Barrier", "Fane of the Wilds", "Plant Dominion", "Force of Nature", "Tempest"]}'),
 
-('Splendor', 'The domain of life. Through this magic, followers gain the ability to heal and, to an extent, control death.', 'hope', 1, '{"life_magic": "Enhanced healing abilities", "spells": ["Healing Hands", "Healing Strike", "Shield Aura"]}'),
+('Splendor', 'The domain of life. Through this magic, followers gain the ability to heal and, to an extent, control death.', 'hope', 1, '{"life_magic": "Enhanced healing abilities", "spells": ["Bolt Beacon", "Mending Touch", "Reassurance", "Final Words", "Healing Hands", "Splendor Second Wind", "Voice of Reason", "Divination", "Life Ward", "Shape Material", "Smite", "Restoration", "Zone of Protection", "Healing Strike", "Splendor-Touched", "Shield Aura", "Stunning Sunlight", "Overwhelming Aura", "Salvation Beam", "Invigoration", "Resurrection"]}'),
 
-('Valor', 'The domain of protection. Whether through attack or defense, those who choose this discipline channel formidable strength to protect their allies in battle.', 'hope', 1, '{"protective": "Bonus to AC when protecting others", "spells": ["I Am Your Shield", "Protective Ward", "Guardian Strike"]}');
+('Valor', 'The domain of protection. Whether through attack or defense, those who choose this discipline channel formidable strength to protect their allies in battle.', 'hope', 1, '{"protective": "Bonus to AC when protecting others", "spells": ["Bare Bones", "Forceful Push", "I Am Your Shield", "Body Basher", "Bold Presence", "Critical Inspiration", "Lean on Me", "Goad Them On", "Support Tank", "Armorer", "Rousing Strike", "Inevitable", "Rise Up", "Shrug It Off", "Valor-Touched", "Full Surge", "Ground Pound", "Hold the Line", "Lead by Example", "Unbreakable", "Unyielding Armor"]}');
 
 -- ============================================================================
 -- SEED EXPERIENCES
@@ -379,60 +379,213 @@ INSERT INTO abilities (name, description, ability_type, source_id, level_require
 
 ('Divine Magic', 'Cast spells through divine connection.', 'class', (SELECT id FROM classes WHERE name = 'Guardian'), 1, '{"divine_spells": "Access to divine spell list", "channel_divinity": "Special divine abilities"}'),
 
--- Domain Spells and Abilities
-('Chain Lightning', 'Level 5 Arcana Spell - Deal lightning damage to multiple targets.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 5, '{"damage": "d8+3 magic damage", "targets": "Multiple targets", "range": "Far"}'),
+-- Domain Spells and Abilities (from Daggerheart Rulebook)
+-- Arcana Domain Spells
+('Rune Ward', 'Level 1 Arcana Spell - Create a protective ward that reduces damage.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 1, '{"effect": "Spend Hope to reduce incoming damage by 1d8", "uses": "Once per rest"}'),
 
-('Premonition', 'Level 5 Arcana Spell - Gain insight into the future.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 5, '{"effect": "Gain advantage on next roll", "uses": "Once per rest"}'),
+('Unleash Chaos', 'Level 1 Arcana Spell - Channel raw energy to deal magic damage.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 1, '{"damage": "d10s equal to tokens spent", "range": "Far", "cost": "Tokens equal to Spellcast trait"}'),
 
-('Volatile Blast', 'Level 1 Arcana Spell - Unpredictable magical damage.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 1, '{"damage": "Variable magic damage", "range": "Close"}'),
+('Wall Walk', 'Level 1 Arcana Spell - Allow a creature to climb walls and ceilings.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 1, '{"effect": "Climb walls and ceilings as easily as walking", "duration": "Until end of scene"}'),
 
-('Blade Dance', 'Level 1 Blade Spell - Perform a deadly dance with your weapon.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"damage": "d8+3 physical damage", "targets": "All enemies in range"}'),
+('Cinder Grasp', 'Level 2 Arcana Spell - Cause a target to burst into flames.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 2, '{"damage": "1d20+3 magic damage", "effect": "Target becomes On Fire", "range": "Melee"}'),
 
-('Weapon Bond', 'Level 1 Blade Spell - Create a magical bond with your weapon.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"effect": "Weapon returns to hand", "duration": "Permanent"}'),
+('Floating Eye', 'Level 2 Arcana Spell - Create a floating orb to see through.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 2, '{"effect": "See through floating orb", "range": "Very Far", "duration": "Until orb takes damage"}'),
 
-('Precise Strike', 'Level 1 Blade Spell - Make a perfectly aimed attack.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"damage": "d10+5 physical damage", "effect": "Automatic critical hit"}'),
+('Counterspell', 'Level 3 Arcana Spell - Interrupt a magical effect.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 3, '{"effect": "Stop magical effects", "cost": "Reaction roll with Spellcast trait"}'),
 
-('Body Bash', 'Level 1 Bone Spell - Use your body as a weapon.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"damage": "d6+3 physical damage", "effect": "Push target back"}'),
+('Flight', 'Level 3 Arcana Spell - Gain the ability to fly.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 3, '{"effect": "Fly using tokens equal to Agility", "cost": "Spellcast Roll (15)"}'),
 
-('Tactical Strike', 'Level 1 Bone Spell - Make a strategically perfect attack.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"damage": "d8+4 physical damage", "effect": "Gain advantage on next attack"}'),
+('Blink Out', 'Level 4 Arcana Spell - Teleport to another point you can see.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 4, '{"effect": "Teleport to point within Far range", "cost": "Spellcast Roll (12)"}'),
 
-('Combat Reflexes', 'Level 1 Bone Spell - React instantly to threats.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"effect": "Extra reaction per turn", "duration": "Until end of encounter"}'),
+('Preservation Blast', 'Level 4 Arcana Spell - Force targets back and deal damage.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 4, '{"damage": "d8+3 magic damage", "effect": "Force targets back to Far range", "range": "Melee"}'),
 
-('Arcane Knowledge', 'Level 1 Codex Spell - Gain insight into magical phenomena.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"effect": "Identify magical items", "uses": "Unlimited"}'),
+('Chain Lightning', 'Level 5 Arcana Spell - Lightning that chains between targets.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 5, '{"damage": "2d8+4 magic damage", "effect": "Chains between targets", "range": "Close"}'),
 
-('Spell Research', 'Level 1 Codex Spell - Learn new spells through study.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"effect": "Learn one additional spell", "uses": "Once per level"}'),
+('Premonition', 'Level 5 Arcana Spell - Rescind a move and try again.', 'domain', (SELECT id FROM domains WHERE name = 'Arcana'), 5, '{"effect": "Rescind a move and consequences", "uses": "Once per long rest"}'),
 
-('Magical Theory', 'Level 1 Codex Spell - Understand the underlying principles of magic.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"effect": "Advantage on magical research", "duration": "Until next rest"}'),
+-- Blade Domain Abilities
+('Get Back Up', 'Level 1 Blade Ability - Reduce damage severity when taking Severe damage.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"effect": "Reduce severity by one threshold", "cost": "Mark a Stress"}'),
 
-('Charm Person', 'Level 1 Grace Spell - Make someone friendly towards you.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 1, '{"effect": "Target becomes friendly", "duration": "1 hour", "range": "Close"}'),
+('Not Good Enough', 'Level 1 Blade Ability - Reroll 1s and 2s on damage dice.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"effect": "Reroll any 1s or 2s on damage dice"}'),
 
-('Suggestion', 'Level 1 Grace Spell - Plant a suggestion in someone''s mind.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 1, '{"effect": "Target follows a simple command", "duration": "8 hours", "range": "Close"}'),
+('Whirlwind', 'Level 1 Blade Ability - Attack all targets within Very Close range.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 1, '{"effect": "Attack all targets in Very Close range", "damage": "Half damage to additional targets", "cost": "Spend Hope"}'),
 
-('Mass Charm', 'Level 3 Grace Spell - Charm multiple people at once.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 3, '{"effect": "Charm multiple targets", "targets": "All enemies in range", "range": "Close"}'),
+('A Soldier''s Bond', 'Level 2 Blade Ability - Gain Hope when complimenting someone.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 2, '{"effect": "Both gain 3 Hope", "uses": "Once per long rest"}'),
 
-('Shadow Step', 'Level 1 Midnight Spell - Teleport through shadows.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"effect": "Teleport to shadow", "range": "Far", "uses": "Once per rest"}'),
+('Reckless', 'Level 2 Blade Ability - Gain advantage on an attack.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 2, '{"effect": "Advantage on attack", "cost": "Mark a Stress"}'),
 
-('Dark Cloud', 'Level 1 Midnight Spell - Create a cloud of darkness.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"effect": "Create darkness", "range": "Close", "duration": "1 minute"}'),
+('Scramble', 'Level 3 Blade Ability - Avoid damage and move out of Melee range.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 3, '{"effect": "Avoid attack and move out of Melee range", "uses": "Once per rest"}'),
 
-('Shadow Strike', 'Level 1 Midnight Spell - Attack from the shadows.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"damage": "d8+4 physical damage", "effect": "Attack from stealth"}'),
+('Versatile Fighter', 'Level 3 Blade Ability - Use different trait for weapon attacks.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 3, '{"effect": "Use different trait for weapon", "damage": "Use maximum result of damage die", "cost": "Mark a Stress"}'),
 
-('Healing Field', 'Level 4 Sage Spell - Create an area of healing.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 4, '{"effect": "Heal all allies in area", "healing": "2 hit points", "range": "Close"}'),
+('Deadly Focus', 'Level 4 Blade Ability - Focus on a target for bonus Proficiency.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 4, '{"effect": "+1 bonus to Proficiency", "duration": "Until you attack another creature or battle ends", "uses": "Once per rest"}'),
 
-('Entangle', 'Level 1 Sage Spell - Cause plants to restrain enemies.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 1, '{"effect": "Restrain targets", "range": "Close", "duration": "1 minute"}'),
+('Fortified Armor', 'Level 4 Blade Ability - Bonus to damage thresholds while wearing armor.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 4, '{"effect": "+2 bonus to damage thresholds while wearing armor"}'),
 
-('Speak with Animals', 'Level 1 Sage Spell - Communicate with animals.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 1, '{"effect": "Talk to animals", "duration": "10 minutes", "range": "Touch"}'),
+('Champion''s Edge', 'Level 5 Blade Ability - Special effects on critical hits.', 'domain', (SELECT id FROM domains WHERE name = 'Blade'), 5, '{"effect": "Choose effects for each Hope spent", "options": ["Clear Hit Point", "Clear Armor Slot", "Target marks additional Hit Point"], "cost": "Spend up to 3 Hope"}'),
 
-('Healing Hands', 'Level 2 Splendor Spell - Heal with a touch.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 2, '{"healing": "2 hit points", "range": "Touch", "uses": "Once per rest"}'),
+-- Bone Domain Abilities
+('Deft Maneuvers', 'Level 1 Bone Ability - Sprint anywhere within Far range.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"effect": "Sprint anywhere within Far range", "bonus": "+1 to attack if ending in Melee range", "cost": "Mark a Stress", "uses": "Once per rest"}'),
 
-('Healing Strike', 'Level 7 Splendor Spell - Heal allies when you damage enemies.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 7, '{"effect": "Heal ally when you damage enemy", "healing": "1 hit point", "range": "Close"}'),
+('I See It Coming', 'Level 1 Bone Ability - Bonus to Evasion against ranged attacks.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"effect": "Roll d4 for Evasion bonus", "cost": "Mark a Stress"}'),
 
-('Shield Aura', 'Level 8 Splendor Spell - Create a protective aura.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 8, '{"effect": "Reduce damage to allies", "range": "Close", "duration": "1 minute"}'),
+('Untouchable', 'Level 1 Bone Ability - Bonus to Evasion equal to half Agility.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 1, '{"effect": "Bonus to Evasion equal to half Agility"}'),
 
-('I Am Your Shield', 'Level 1 Valor Spell - Protect an ally from harm.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"effect": "Take damage for ally", "range": "Very Close", "uses": "Once per rest"}'),
+('Ferocity', 'Level 2 Bone Ability - Increase Evasion when causing damage.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 2, '{"effect": "Increase Evasion by Hit Points marked", "duration": "Until after next attack", "cost": "Spend 2 Hope"}'),
 
-('Protective Ward', 'Level 1 Valor Spell - Create a protective barrier.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"effect": "Reduce damage to allies", "range": "Close", "duration": "1 minute"}'),
+('Strategic Approach', 'Level 2 Bone Ability - Gain tokens for tactical options.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 2, '{"effect": "Gain tokens equal to Knowledge", "options": ["Attack with advantage", "Clear Stress on ally", "Add d8 to damage roll"]}'),
 
-('Guardian Strike', 'Level 1 Valor Spell - Attack to protect allies.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"damage": "d8+4 physical damage", "effect": "Gain advantage when protecting allies"}'),
+('Brace', 'Level 3 Bone Ability - Mark additional Armor Slot when reducing damage.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 3, '{"effect": "Mark additional Armor Slot", "cost": "Mark a Stress"}'),
+
+('Tactician', 'Level 3 Bone Ability - Help allies with additional benefits.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 3, '{"effect": "Ally can spend Hope to add Experience to roll", "tag_team": "Roll d20 as Hope Die"}'),
+
+('Boost', 'Level 4 Bone Ability - Aerial attack with advantage.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 4, '{"effect": "Aerial attack with advantage", "damage": "Add d10 to damage", "range": "Far", "cost": "Mark a Stress"}'),
+
+('Redirect', 'Level 4 Bone Ability - Redirect failed ranged attacks.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 4, '{"effect": "Redirect attack to adversary", "range": "Very Close", "cost": "Mark a Stress"}'),
+
+('Know Thy Enemy', 'Level 5 Bone Ability - Gain information about observed creatures.', 'domain', (SELECT id FROM domains WHERE name = 'Bone'), 5, '{"effect": "Ask GM for information about target", "options": ["Hit Points and Stress", "Difficulty and damage thresholds", "Tactics and attack damage", "Features and Experiences"], "cost": "Spend Hope"}'),
+
+-- Codex Domain Grimoires
+('Book of Ava', 'Level 1 Codex Grimoire - Collection of basic spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"spells": ["Power Push", "Tava''s Armor", "Ice Spike"], "cost": "2"}'),
+
+('Book of Illiat', 'Level 1 Codex Grimoire - Collection of utility spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"spells": ["Slumber", "Arcane Barrage", "Telepathy"], "cost": "2"}'),
+
+('Book of Tyfar', 'Level 1 Codex Grimoire - Collection of elemental spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 1, '{"spells": ["Wild Flame", "Magic Hand", "Mysterious Mist"], "cost": "2"}'),
+
+('Book of Sitil', 'Level 2 Codex Grimoire - Collection of illusion spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 2, '{"spells": ["Adjust Appearance", "Parallela", "Illusion"], "cost": "2"}'),
+
+('Book of Vagras', 'Level 2 Codex Grimoire - Collection of utility spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 2, '{"spells": ["Runic Lock", "Arcane Door", "Reveal"], "cost": "2"}'),
+
+('Book of Korvax', 'Level 3 Codex Grimoire - Collection of advanced spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 3, '{"spells": ["Levitation", "Recant", "Rune Circle"], "cost": "2"}'),
+
+('Book of Norai', 'Level 3 Codex Grimoire - Collection of powerful spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 3, '{"spells": ["Mystic Tether", "Fireball"], "cost": "2"}'),
+
+('Book of Exota', 'Level 4 Codex Grimoire - Collection of expert spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 4, '{"spells": ["Repudiate", "Create Construct"], "cost": "3"}'),
+
+('Book of Gryn', 'Level 4 Codex Grimoire - Collection of defensive spells.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 4, '{"spells": ["Arcane Deflection", "Time Lock", "Wall of Flame"], "cost": "2"}'),
+
+('Manifest Wall', 'Level 5 Codex Spell - Create a temporary magical wall.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 5, '{"effect": "Create wall between two points", "range": "Far", "cost": "Spellcast Roll (15)"}'),
+
+('Teleport', 'Level 5 Codex Spell - Teleport to a place you''ve been before.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 5, '{"effect": "Teleport to known location", "cost": "Spellcast Roll (16)", "uses": "Once per long rest"}'),
+
+('Banish', 'Level 6 Codex Spell - Banish a target from this realm.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 6, '{"effect": "Banish target from realm", "cost": "Spellcast Roll", "uses": "Once per rest"}'),
+
+('Sigil of Retribution', 'Level 6 Codex Spell - Mark a target for retribution.', 'domain', (SELECT id FROM domains WHERE name = 'Codex'), 6, '{"effect": "Mark target for retribution", "damage": "Add stored damage to attacks", "cost": "2"}'),
+
+-- Grace Domain Spells
+('Deft Deceiver', 'Level 1 Grace Ability - Gain advantage on deception rolls.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 1, '{"effect": "Advantage on deception rolls", "cost": "Spend Hope"}'),
+
+('Enrapture', 'Level 1 Grace Spell - Fix a target''s attention on you.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 1, '{"effect": "Target becomes Enraptured", "range": "Close", "cost": "Spellcast Roll"}'),
+
+('Inspirational Words', 'Level 1 Grace Ability - Give benefits to allies through speech.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 1, '{"effect": "Give benefits to allies", "tokens": "Equal to Presence", "options": ["Clear Stress", "Clear Hit Point", "Gain Hope"]}'),
+
+('Tell No Lies', 'Level 2 Grace Spell - Prevent a target from lying.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 2, '{"effect": "Target cannot lie", "range": "Very Close", "cost": "Spellcast Roll"}'),
+
+('Troublemaker', 'Level 2 Grace Ability - Taunt and provoke targets.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 2, '{"effect": "Force target to mark Stress", "range": "Far", "cost": "Presence Roll"}'),
+
+('Hypnotic Shimmer', 'Level 3 Grace Spell - Stun targets with flashing lights.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 3, '{"effect": "Stun targets with flashing lights", "range": "Close", "cost": "Spellcast Roll"}'),
+
+('Invisibility', 'Level 3 Grace Spell - Make a target invisible.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 3, '{"effect": "Make target invisible", "range": "Melee", "cost": "Spellcast Roll (10)"}'),
+
+('Soothing Speech', 'Level 4 Grace Ability - Enhanced healing through comfort.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 4, '{"effect": "Clear additional Hit Point when comforting", "healing": "Clear 2 Hit Points on both"}'),
+
+('Through Your Eyes', 'Level 4 Grace Spell - See through another''s eyes.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 4, '{"effect": "See through target''s eyes", "range": "Very Far", "duration": "Until next rest"}'),
+
+('Thought Delver', 'Level 5 Grace Spell - Read target''s thoughts.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 5, '{"effect": "Read target''s thoughts", "range": "Far", "cost": "Spend Hope"}'),
+
+('Words of Discord', 'Level 5 Grace Spell - Force target to attack another adversary.', 'domain', (SELECT id FROM domains WHERE name = 'Grace'), 5, '{"effect": "Force target to attack adversary", "range": "Melee", "cost": "Spellcast Roll (13)"}'),
+
+-- Midnight Domain Spells
+('Pick and Pull', 'Level 1 Midnight Ability - Advantage on lockpicking and stealing.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"effect": "Advantage on lockpicking, trap disarming, and stealing"}'),
+
+('Rain of Blades', 'Level 1 Midnight Spell - Conjure throwing blades.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"damage": "d8+2 magic damage", "range": "Very Close", "cost": "Spend Hope"}'),
+
+('Uncanny Disguise', 'Level 1 Midnight Spell - Disguise as any humanoid.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 1, '{"effect": "Disguise as any humanoid", "advantage": "Advantage on Presence Rolls to avoid scrutiny", "cost": "Mark a Stress"}'),
+
+('Midnight Spirit', 'Level 2 Midnight Spell - Summon a spirit to help you.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 2, '{"effect": "Summon spirit to move or carry things", "damage": "d6s equal to Spellcast trait", "range": "Very Far", "cost": "Spend Hope"}'),
+
+('Shadowbind', 'Level 2 Midnight Spell - Restrain targets with their shadows.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 2, '{"effect": "Restrain targets with shadows", "range": "Very Close", "cost": "Spellcast Roll"}'),
+
+('Chokehold', 'Level 3 Midnight Ability - Grapple and make target Vulnerable.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 3, '{"effect": "Make target Vulnerable", "damage": "Extra 2d6 damage to Vulnerable targets", "cost": "Mark a Stress"}'),
+
+('Veil of Night', 'Level 3 Midnight Spell - Create curtain of darkness.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 3, '{"effect": "Create darkness between two points", "range": "Far", "advantage": "Advantage on attacks through darkness", "cost": "Spellcast Roll (13)"}'),
+
+('Stealth Expertise', 'Level 4 Midnight Ability - Change Fear rolls to Hope rolls.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 4, '{"effect": "Change Fear rolls to Hope rolls", "ally_help": "Change ally''s Fear roll to Hope roll", "cost": "Mark a Stress"}'),
+
+('Glyph of Nightfall', 'Level 4 Midnight Spell - Mark target with dark glyph.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 4, '{"effect": "Reduce target''s Difficulty", "reduction": "Equal to Knowledge (minimum 1)", "range": "Very Close", "cost": "Spend Hope"}'),
+
+('Hush', 'Level 5 Midnight Spell - Silence target and area.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 5, '{"effect": "Silence target and area", "range": "Close", "duration": "Until GM spends Fear or Major damage", "cost": "Spend Hope"}'),
+
+('Phantom Retreat', 'Level 5 Midnight Spell - Set up teleportation point.', 'domain', (SELECT id FROM domains WHERE name = 'Midnight'), 5, '{"effect": "Teleport back to activation point", "cost": "Spend Hope to activate and return"}'),
+
+-- Sage Domain Spells
+('Gifted Tracker', 'Level 1 Sage Ability - Track creatures with Hope expenditure.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 1, '{"effect": "Ask questions about tracked creatures", "bonus": "+1 to Evasion against tracked creatures", "cost": "Spend Hope"}'),
+
+('Nature''s Tongue', 'Level 1 Sage Ability - Speak with plants and animals.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 1, '{"effect": "Speak with plants and animals", "bonus": "+2 to Spellcast Rolls in nature", "cost": "Spend Hope"}'),
+
+('Vicious Entangle', 'Level 1 Sage Spell - Restrain target with roots and vines.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 1, '{"damage": "1d8+1 physical damage", "effect": "Restrain target", "range": "Far", "cost": "Spellcast Roll"}'),
+
+('Conjure Swarm', 'Level 2 Sage Spell - Conjure beetles or fire flies.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 2, '{"beetles": "Reduce damage severity", "fire_flies": "2d8+3 magic damage", "range": "Close", "cost": "Mark Stress or Spellcast Roll"}'),
+
+('Natural Familiar', 'Level 2 Sage Spell - Summon nature spirit or forest critter.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 2, '{"effect": "Summon familiar", "communication": "Communicate with familiar", "damage": "Add d6 to damage when familiar nearby", "cost": "Spend Hope"}'),
+
+('Corrosive Projectile', 'Level 3 Sage Spell - Deal damage and corrode target.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 3, '{"damage": "d6+4 magic damage", "effect": "Permanently corrode target", "range": "Far", "cost": "Mark 2+ Stress"}'),
+
+('Towering Stalk', 'Level 3 Sage Spell - Conjure climbable stalk.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 3, '{"effect": "Create climbable stalk", "height": "Up to Far range", "damage": "d8 physical damage", "range": "Close", "cost": "Mark Stress"}'),
+
+('Death Grip', 'Level 4 Sage Spell - Pull target or constrict them.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 4, '{"options": ["Pull target to Melee", "Constrict and mark 2 Stress", "Hit targets between with vines"], "damage": "3d6+2 physical damage", "range": "Close", "cost": "Spellcast Roll"}'),
+
+('Healing Field', 'Level 4 Sage Spell - Create area of healing plants.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 4, '{"effect": "Heal all allies in area", "healing": "1 Hit Point (2 with 2 Hope)", "range": "Close", "uses": "Once per long rest", "cost": "2"}'),
+
+('Thorn Skin', 'Level 5 Sage Spell - Sprout thorns for protection.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 5, '{"effect": "Reduce incoming damage", "damage": "Deal damage back to attacker", "tokens": "Equal to Spellcast trait", "cost": "Spend Hope"}'),
+
+('Wild Fortress', 'Level 5 Sage Spell - Grow natural barricade.', 'domain', (SELECT id FROM domains WHERE name = 'Sage'), 5, '{"effect": "Create dome barricade", "protection": "Can''t be targeted inside dome", "thresholds": "15/30", "range": "Close", "cost": "Spellcast Roll (13)"}'),
+
+-- Splendor Domain Spells
+('Bolt Beacon', 'Level 1 Splendor Spell - Send bolt of shimmering light.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 1, '{"damage": "d8+2 magic damage", "effect": "Make target Vulnerable and glow", "range": "Far", "cost": "Spend Hope"}'),
+
+('Mending Touch', 'Level 1 Splendor Spell - Heal with touch.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 1, '{"healing": "Clear Hit Point or Stress", "cost": "Spend 2 Hope", "uses": "Once per long rest for 2 Hit Points or 2 Stress"}'),
+
+('Reassurance', 'Level 1 Splendor Ability - Help ally reroll dice.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 1, '{"effect": "Ally can reroll their dice", "uses": "Once per rest"}'),
+
+('Final Words', 'Level 2 Splendor Spell - Speak with the dead.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 2, '{"effect": "Corpse answers questions", "questions": "3 with Hope, 1 with Fear", "cost": "Spellcast Roll (13)"}'),
+
+('Healing Hands', 'Level 2 Splendor Spell - Heal with touch.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 2, '{"healing": "2 Hit Points or 2 Stress", "range": "Melee", "cost": "Mark a Stress", "uses": "Once per long rest"}'),
+
+('Splendor Second Wind', 'Level 3 Splendor Ability - Clear Stress or Hit Point on successful attack.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 3, '{"effect": "Clear 3 Stress or Hit Point", "ally_healing": "Clear 3 Stress or Hit Point on ally", "uses": "Once per rest"}'),
+
+('Voice of Reason', 'Level 3 Splendor Ability - Advantage on de-escalation rolls.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 3, '{"effect": "Advantage on de-escalation rolls", "bonus": "+1 to Proficiency when all Stress marked"}'),
+
+('Divination', 'Level 4 Splendor Spell - Ask yes/no question about future.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 4, '{"effect": "Ask yes/no question about near future", "uses": "Once per long rest", "cost": "Spend 3 Hope"}'),
+
+('Life Ward', 'Level 4 Splendor Spell - Prevent death move.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 4, '{"effect": "Clear Hit Point instead of death move", "range": "Close", "cost": "Spend 3 Hope"}'),
+
+('Shape Material', 'Level 5 Splendor Spell - Shape natural materials.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 5, '{"effect": "Shape natural materials", "size": "No larger than you", "range": "Close", "cost": "Spend Hope"}'),
+
+('Smite', 'Level 5 Splendor Spell - Double damage on next weapon attack.', 'domain', (SELECT id FROM domains WHERE name = 'Splendor'), 5, '{"effect": "Double damage on next weapon attack", "damage": "Magic damage regardless of weapon", "uses": "Once per rest", "cost": "Spend 3 Hope"}'),
+
+-- Valor Domain Abilities
+('Bare Bones', 'Level 1 Valor Ability - Base Armor Score without armor.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"armor": "3 + Strength", "thresholds": "Tier-based damage thresholds"}'),
+
+('Forceful Push', 'Level 1 Valor Ability - Attack and knock back target.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"damage": "Weapon damage", "effect": "Knock back to Close range", "vulnerable": "Make target Vulnerable", "range": "Melee", "cost": "Spend Hope"}'),
+
+('I Am Your Shield', 'Level 1 Valor Ability - Take damage for ally.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 1, '{"effect": "Take damage for ally", "range": "Very Close", "armor": "Mark any number of Armor Slots", "cost": "Mark a Stress"}'),
+
+('Body Basher', 'Level 2 Valor Ability - Bonus damage equal to Strength.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 2, '{"bonus": "Equal to Strength", "weapon": "Melee range weapons"}'),
+
+('Bold Presence', 'Level 2 Valor Ability - Add Strength to Presence Rolls.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 2, '{"effect": "Add Strength to Presence Rolls", "avoid": "Avoid gaining conditions", "cost": "Spend Hope"}'),
+
+('Critical Inspiration', 'Level 3 Valor Ability - Inspire allies on critical hits.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 3, '{"effect": "Allies clear Stress or gain Hope", "range": "Very Close", "uses": "Once per rest"}'),
+
+('Lean on Me', 'Level 3 Valor Ability - Console and inspire failed ally.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 3, '{"effect": "Both clear 2 Stress", "uses": "Once per long rest"}'),
+
+('Goad Them On', 'Level 4 Valor Ability - Taunt target to attack you.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 4, '{"effect": "Force target to attack you", "disadvantage": "Target attacks with disadvantage", "range": "Close", "cost": "Presence Roll"}'),
+
+('Support Tank', 'Level 4 Valor Ability - Help ally reroll dice.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 4, '{"effect": "Ally rerolls Hope or Fear Die", "range": "Close", "cost": "Spend 2 Hope"}'),
+
+('Armorer', 'Level 5 Valor Ability - Bonus Armor Score and repair allies.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 5, '{"armor": "+1 bonus to Armor Score", "repair": "Allies clear Armor Slot during rest"}'),
+
+('Rousing Strike', 'Level 5 Valor Ability - Inspire allies on critical hits.', 'domain', (SELECT id FROM domains WHERE name = 'Valor'), 5, '{"effect": "Allies clear Hit Point or 1d4 Stress", "range": "Allies who can see or hear you", "uses": "Once per rest"}'),
 
 -- Experience Abilities
 ('Inspire Courage', 'Bolster your allies with your heroic presence.', 'experience', (SELECT id FROM experiences WHERE name = 'Heroic Deed'), 1, '{"allies": "Allies gain advantage", "duration": "Until end of encounter"}'),

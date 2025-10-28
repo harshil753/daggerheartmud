@@ -1,0 +1,385 @@
+﻿Column1.type,Column1.name,Column1.properties.Trait,Column1.properties.Range,Column1.properties.Damage,Column1.properties.Burden,Column1.properties.Tier,Column1.properties.Feature.Feature_Name,Column1.properties.Feature.Effect,Column1.description
+primary_weapon,Aantari Bow,Finesse,Far,d6+11 phy,Two-Handed,4,Reliable,+1 to attack rolls,
+consumable,Acidpaste,,,,,,,,This paste eats away walls and other surfaces in bright flashes.
+primary_weapon,Advanced Arcane Gauntlets,Strength,Melee,d10+9 mag,Two-Handed,3,,,
+primary_weapon,Advanced Arcane-Frame Wheelchair,,Far,d6+6 mag,One-Handed,3,Reliable,+1 to attack rolls,
+primary_weapon,Advanced Battleaxe,Strength,Melee,d10+9 phy,Two-Handed,3,,,
+primary_weapon,Advanced Broadsword,Agility,Melee,d8+6 phy,One-Handed,3,Reliable,+1 to attack rolls,
+armor,Advanced Chainmail Armor,,,,,3,Heavy,−1 to Evasion,
+primary_weapon,Advanced Crossbow,Finesse,Far,d6+7 phy,One-Handed,3,,,
+item,Advanced Cutlass,,,,,,,,Trait: Presence; Range: Melee; Damage: d8+7 phy; Burden: One-Handed This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Advanced Dagger,Finesse,Melee,d8+7 phy,One-Handed,3,,,
+primary_weapon,Advanced Dualstaff,Instinct,Far,d6+9 mag,Two-Handed,3,,,
+armor,Advanced Full Plate Armor,,,,,3,Heavy,−1 to Evasion,
+armor,Advanced Gambeson Armor,,,,,3,,,
+primary_weapon,Advanced Glowing Rings,Agility,,d10+8 mag,Two-Handed,3,,,
+secondary_weapon,Advanced Grappler,Finesse,Close,d6+4 phy,One-Handed,3,Hooked,"On a successful attack, you can pull the target into Melee range.",
+primary_weapon,Advanced Greatstaff,,Very Far,d6+6 mag,Two-Handed,3,,,
+primary_weapon,Advanced Greatsword,Strength,Melee,d10+9 phy,Two-Handed,3,,,
+primary_weapon,Advanced Halberd,Strength,,d10+8 phy,Two-Handed,3,,,
+primary_weapon,Advanced Hallowed Axe,Strength,Melee,d8+7 mag,One-Handed,3,,,
+secondary_weapon,Advanced Hand Crossbow,Finesse,Far,d6+5 phy,One-Handed,3,,,
+item,Advanced Hand Runes,,,,,,,,Trait: Instinct; Range: Very Close; Damage: d10+6 mag; Burden: One-Handed
+primary_weapon,Advanced Heavy-Frame Wheelchair,Strength,Melee,d12+9 phy,Two-Handed,3,Heavy,−1 to Evasion,
+armor,Advanced Leather Armor,,,,,3,,,
+primary_weapon,Advanced Light-Frame Wheelchair,Agility,Melee,d8+6 phy,One-Handed,3,,,
+primary_weapon,Advanced Longbow,Agility,Very Far,d8+9 phy,Two-Handed,3,,,
+primary_weapon,Advanced Longsword,Agility,Melee,d10+9 phy,Two-Handed,3,,,
+item,Advanced Mace,,,,,,,,Trait: Strength; Range: Melee; Damage: d8+7 phy; Burden: One-Handed
+primary_weapon,Advanced Quarterstaff,Instinct,Melee,d10+9 phy,Two-Handed,3,,,
+item,Advanced Rapier,,,,,,,,"Trait: Presence; Range: Melee; Damage: d8+6 phy; Burden: One-Handed Feature: Quick: When you make an attack, you can mark a Stress to target another creature within range."
+item,Advanced Returning Blade,,,,,,,,ADVANCED RETURNING BLADE Advanced Returning Blade ADVANCED RETURNING BLADE
+item,Advanced Round Shield,,,,,,,,ADVANCED ROUND SHIELD Advanced Round Shield ADVANCED ROUND SHIELD
+item,Advanced Scepter,,,,,,,,"Trait: Presence; Range: Far; Damage: d6+6 mag; Burden: Two-Handed Feature: Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+4."
+primary_weapon,Advanced Shortbow,Agility,Far,d6+9 phy,Two-Handed,3,,,
+primary_weapon,Advanced Shortstaff,Instinct,Close,d8+7 mag,One-Handed,3,,,
+primary_weapon,Advanced Shortsword,Agility,Melee,d8+4 phy,One-Handed,3,,,
+primary_weapon,Advanced Small Dagger,Finesse,Melee,d8+4 phy,One-Handed,3,,,
+primary_weapon,Advanced Spear,Finesse,,d8+9 phy,Two-Handed,3,,,
+item,Advanced Tower Shield,,,,,,,,ADVANCED TOWER SHIELD Advanced Tower Shield ADVANCED TOWER SHIELD
+item,Advanced Wand,,,,,,,,Trait: Knowledge; Range: Far; Damage: d6+7 mag; Burden: One-Handed
+primary_weapon,Advanced Warhammer,Strength,Melee,d12+9 phy,Two-Handed,3,Heavy,−1 to Evasion,
+item,Advanced Whip,,,,,,,,Trait: Presence; Range: Very Close; Damage: d6+4 phy; Burden: One-Handed Feature: Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.
+item,Airblade Charm,,,,,,,,"You can attach this charm to a weapon with a Melee range. Three times per rest, you can activate the charm and attack a target within Close range."
+item,Alistair’s Torch,,,,,,,,"You can light this magic torch at will. The flame’s light fills a much larger space than it should, enough to illuminate a cave bright as day. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Arcane Cloak,,,,,,,,"A creature with a Spellcast trait wearing this cloak can adjust its color, texture, and size at will. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+primary_weapon,Arcane Gauntlets,Strength,Melee,d10+3 mag,Two-Handed,1,,,
+item,Arcane Prism,,,,,,,,"Position this prism in a location of your choosing and activate it. All allies within Close range of it gain a +1 bonus to their Spellcast Rolls. While activated, the prism can’t be moved. Once the prism is deactivated, it can’t be activated again until your next long rest."
+primary_weapon,Arcane-Frame Wheelchair,,Far,,One-Handed,1,Reliable,+1 to attack rolls,
+armor,Armor Stitcher,,,,,,,,
+consumable,Attune Potion,,,,,,,,You gain a +1 bonus to your next Instinct Roll.
+item,Attune Relic,,,,,,,,You gain a +1 bonus to your Instinct. You can only carry one relic.
+primary_weapon,Axe of Fortunis,Strength,Melee,d10+8 mag,Two-Handed,3,,,
+item,Bag of Ficklesand,,,,,,,,"You can convince this small bag of sand to be much heavier or lighter with a successful Presence Roll (10). Additionally, on a successful Finesse Roll (10), you can blow a bit of sand into a target’s face to make them temporarily Vulnerable."
+armor,Baking Tray Breastplate,,,,,,,,
+item,Barrel Lid Shield,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Battleaxe,Strength,Melee,d10+3 phy,Two-Handed,1,,,
+armor,Bellamoi Fine Armor,,,,,3,,,
+item,Belt of Unity,,,,,,,,"Once per session, you can spend 5 Hope to lead a Tag Team Roll with three PCs instead of two."
+item,Black Powder Revolver,,,,,,,,BLACK POWDER REVOLVER Black Powder Revolver BLACK POWDER REVOLVER
+item,Bladed Whip,,,,,,,,"Trait: Agility; Range: Very Close; Damage: d8+3 phy; Burden: One-Handed Feature: Quick: When you make an attack, you can mark a Stress to target another creature within range."
+armor,Bladefare Armor,,,,,3,,,
+item,Blessed Anlace,,,,,,,,"Trait: Instinct; Range: Melee; Damage: d10+6 mag; Burden: One-Handed Feature: Healing: During downtime, automatically clear a Hit Point."
+item,Blessed Branch,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Blinding Orb,,,,,,,,You can activate this orb to create a flash of bright light. All targets within Close range become Vulnerable until they mark HP.
+item,Blood of the Yorgi,,,,,,,,You can drink this blood to disappear from where you are and immediately reappear at a point you can see within Very Far range.
+primary_weapon,Bloodstaff,Instinct,Far,d20+7 mag,Two-Handed,4,,,
+item,Bloodstone,,,,,,,,"You can attach this stone to a weapon that doesn’t already have a feature. The weapon gains the following feature. Brutal: When you roll the maximum value on a damage die, roll an additional damage die."
+item,Blunderbuss,,,,,,,,"Trait: Finesse; Range: Close; Damage: d8+6 phy; Burden: Two-Handed Feature: Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+consumable,Bolster Potion,,,,,,,,You gain a +1 bonus to your next Strength Roll.
+item,Bolster Relic,,,,,,,,You gain a +1 bonus to your Strength. You can only carry one relic.
+item,Bonding Honey,,,,,,,,This honey can be used to glue two objects together permanently.
+item,Box of Many Goods,,,,,,,,"Once per long rest, you can open this small box and roll a d12. On a result of 1–6, it’s empty. On a result of 7–10, it contains one random common consumable. On a result of 11–12, it contains two random common consumables."
+item,Braveshield,,,,,,,,"Trait: Agility; Range: Melee; Damage: d4+6 phy; Burden: One-Handed Feature: Sheltering: When you mark an Armor Slot, it reduces damage for you and all allies within Melee range of you who took the same damage."
+primary_weapon,Bravesword,Strength,Melee,d12+7 phy,Two-Handed,3,,,
+item,Bridge Seed,,,,,,,,"Thick vines grow from your location to a point of your choice within Far range, allowing you to climb up or across them. The vines dissipate on your next short rest."
+primary_weapon,Broadsword,Agility,Melee,,One-Handed,1,Reliable,+1 to attack rolls,
+item,Buckler,,,,,,,,"Trait: Agility; Range: Melee; Damage: d4+4 phy; Burden: One-Handed Deflecting: When you are attacked, you can mark an Armor Slot to gain a bonus to your Evasion equal to your available Armor Slots against the attack."
+primary_weapon,Butcher’s Axe,,,,,,,,
+item,Calming Pendant,,,,,,,,"When you would mark your last Stress, roll a d6. On a result of 5 or higher, don’t mark it."
+primary_weapon,Casting Sword,Strength,Melee,d10+4 mag,Two-Handed,2,,,
+armor,Chainmail Armor,,,,,1,Heavy,−1 to Evasion,
+armor,Channeling Armor,,,,,4,,,
+item,Channelstone,,,,,,,,"You can use this stone to take a spell or grimoire from your vault, use it once, and return it to your vault."
+item,Charging Quiver,,,,,,,,"When you succeed on an attack with an arrow stored in this quiver, gain a bonus to the damage roll equal to your current tier."
+consumable,Charm Potion,,,,,,,,You gain a +1 bonus to your next Presence Roll.
+item,Charm Relic,,,,,,,,You gain a +1 bonus to your Presence. You can only carry one relic.
+item,Circle of the Void,,,,,,,,"Mark a Stress to create a void that extends up to Far range. No magic can be cast inside the void, and creatures within the void are immune to magic damage."
+item,Clay Companion,,,,,,,,"When you sculpt this ball of clay into a clay animal companion, it behaves as that animal. For example, a clay spider can spin clay webs, while a clay bird can fly. The clay companion retains memory and identity across different shapes, but they can adopt new mannerisms with each form."
+item,Cleaver,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Companion Case,,,,,,,,"This case can fit a small animal companion. While the companion is inside, the animal and case are immune to all damage and harmful effects."
+consumable,Control Potion,,,,,,,,You gain a +1 bonus to your next Finesse Roll.
+item,Control Relic,,,,,,,,You gain a +1 bonus to your Finesse. You can only carry one relic.
+item,Cooking Knife,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Corrector Sprite,,,,,,,,"This tiny sprite sits in the curve of your ear canal and whispers helpful advice during combat. Once per short rest, you can gain advantage on an attack roll."
+item,Crop Scythe,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Crossbow,Finesse,Far,d6+1 phy,One-Handed,1,,,
+primary_weapon,Curved Dagger,Finesse,Melee,d8+9 phy,One-Handed,4,,,
+item,Cutlass,,,,,,,,Trait: Presence; Range: Melee; Damage: d8+1 phy; Burden: One-Handed
+primary_weapon,Dagger,Finesse,Melee,d8+1 phy,One-Handed,1,,,
+item,Death Tea,,,,,,,,"After you drink this tea, you instantly kill your target when you critically succeed on an attack. If you don’t critically succeed on an attack before your next long rest, you die."
+primary_weapon,Devouring Dagger,Finesse,Melee,d8+4 mag,One-Handed,2,,,
+item,Double Flail,,,,,,,,"Trait: Agility; Range: Very Close; Damage: d10+8 phy; Burden: Two-Handed Feature: Powerful: On a successful attack, roll an additional damage die and discard the lowest result."
+item,Dragonbloom Tea,,,,,,,,You can drink this tea to unleash a fiery breath attack. Make an Instinct Roll against all adversaries in front of you within Close range. Targets you succeed against take d20 physical damage using your Proficiency.
+armor,Dragonscale Armor,,,,,3,,,
+item,Dripfang Poison,,,,,,,,A creature who consumes this poison takes 8d10 direct magic damage.
+item,Dual Flask,,,,,,,,This flask can hold two different liquids. You can swap between them by flipping a small switch on the flask’s side.
+primary_weapon,Dual-Ended Sword,Agility,Melee,d10+9 phy,Two-Handed,4,,,
+primary_weapon,Dualstaff,Instinct,Far,d6+3 mag,Two-Handed,1,,,
+item,Dunamis Silkchain,,,,,,,,Base Thresholds: 13 / 36; Base Score: 7 Feature: Timeslowing: Mark an Armor Slot to roll a d4 and add its result as a bonus to your Evasion against an incoming attack.
+item,Dynamite,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Ego Blade,,,,,,,,Trait: Agility; Range: Melee; Damage: d12+4 mag; Burden: One-Handed Feature: Pompous: You must have a Presence of 0 or lower to use this weapon.
+primary_weapon,Elder Bow,Instinct,Far,d6+4 mag,Two-Handed,2,,,
+armor,Elundrian Chain Armor,,,,,2,,,
+item,Elusive Amulet,,,,,,,,"Once per long rest, you can activate this amulet to become Hidden until you move. While Hidden in this way, you remain unseen even if an adversary moves to where they would normally see you."
+armor,Emberwoven Armor,,,,,4,,,
+item,Empty Chest,,,,,,,,"This magical chest appears empty. When you speak a specific trigger word or action and open the chest, you can see the items stored within it."
+item,Enchanted Boomerang,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Enchanted Broomstick,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Enchanted Forge Lighter,,,,,,,,ENCHANTED FORGE LIGHTER Enchanted Forge Lighter CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Enchanted Hammer,,,,,,,,
+item,Enchanted Kite,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Enchanted Mop,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Enchanted Scissors,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+consumable,Enlighten Potion,,,,,,,,You gain a +1 bonus to your next Knowledge Roll.
+item,Enlighten Relic,,,,,,,,You gain a +1 bonus to your Knowledge. You can only carry one relic.
+consumable,Exploding Potions,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Extended Polearm,,,,,,,,Trait: Finesse; Range: Very Close; Damage: d8+10 phy; Burden: Two-Handed Feature: Long: This weapon’s attack targets all adversaries in a line within range.
+item,Feast of Xuria,,,,,,,,You can eat this meal to clear all HP and Stress and gain 1d4 Hope.
+item,Featherbone,,,,,,,,You can use this bone to control your falling speed for a number of minutes equal to your level.
+item,Festival Whip,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Finehair Bow,Agility,Very Far,d6+5 phy,Two-Handed,2,Reliable,+1 to attack rolls,
+item,Fire Jar,,,,,,,,You can pour out the strange liquid contents of this jar to instantly produce fire. The contents regenerate when you take a long rest.
+primary_weapon,Firestaff,Instinct,Far,d6+7 mag,Two-Handed,3,,,
+item,Firework Launcher,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Fishing Rod,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Flare Launcher,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Flickerfly Blade,,,,,,,,Trait: Agility; Range: Melee; Damage: d8+5 phy; Burden: One-Handed Feature: Sharpwing: Gain a bonus to your damage rolls equal to your Agility.
+item,Flickerfly Pendant,,,,,,,,"While you carry this pendant, your weapons with a Melee range that deal physical damage have a gossamer sheen and can attack targets within Very Close range."
+item,Floating Bladeshards,,,,,,,,"Trait: Instinct; Range: Close; Damage: d8+9 mag; Burden: One-Handed Feature: Powerful: On a successful attack, roll an additional damage die and discard the lowest result."
+item,Forge Poker,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+armor,Full Fortified Armor,,,,,4,,,
+armor,Full Plate Armor,,,,,1,Heavy,−1 to Evasion,
+item,Fusion Gloves,,,,,,,,Trait: Knowledge; Range: Very Far; Damage: d6+9 mag; Burden: Two-Handed Feature: Bonded: Gain a bonus to your damage rolls equal to your level.
+armor,Gambeson Armor,,,,,1,,,
+item,Gecko Gloves,,,,,,,,You can climb up vertical surfaces and across ceilings.
+item,Gem of Alacrity,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Agility when making an attack with that weapon."
+item,Gem of Audacity,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Presence when making an attack with that weapon."
+item,Gem of Insight,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Instinct when making an attack with that weapon."
+item,Gem of Might,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Strength when making an attack with that weapon."
+item,Gem of Precision,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Finesse when making an attack with that weapon."
+item,Gem of Sagacity,,,,,,,,"You can attach this gem to a weapon, allowing you to use your Knowledge when making an attack with that weapon."
+item,Ghostblade,,,,,,,,"Trait: Presence; Range: Melee; Damage: d10+7 phy or mag; Burden: One-Handed Feature: Otherworldly: On a successful attack, you can deal physical or magic damage."
+primary_weapon,Gilded Bow,Finesse,Far,d6+7 mag,Two-Handed,3,,,
+item,Gilded Falchion,,,,,,,,"Trait: Strength; Range: Melee; Damage: d10+4 phy; Burden: One-Handed Feature: Powerful: On a successful attack, roll an additional damage die and discard the lowest result."
+item,Gill Salve,,,,,,,,You can apply this salve to your neck to breathe underwater for a number of minutes equal to your level.
+item,Glamour Stone,,,,,,,,Activate this pebble-sized stone to memorize the appearance of someone you can see. Spend a Hope to magically recreate this guise on yourself as an illusion.
+item,Glider,,,,,,,,"While falling, you can mark a Stress to deploy this small parachute and glide safely to the ground."
+primary_weapon,Glowing Rings,Agility,,d10+2 mag,Two-Handed,1,,,
+secondary_weapon,Grappler,Finesse,Close,,One-Handed,1,Hooked,"On a successful attack, you can pull the target into Melee range.",
+primary_weapon,Greatbow,Strength,Far,d6+6 phy,Two-Handed,2,,,
+primary_weapon,Greatstaff,,Very Far,,Two-Handed,1,,,
+item,Greatstone,,,,,,,,"You can attach this stone to a weapon that doesn’t already have a feature. The weapon gains the following feature. Powerful: On a successful attack, roll an additional damage die and discard the lowest result."
+primary_weapon,Greatsword,Strength,Melee,d10+3 phy,Two-Handed,1,,,
+item,Grindletooth Venom,,,,,,,,You can apply this venom to a weapon that deals physical damage to add a d6 to your next damage roll with that weapon.
+consumable,Growing Potion,,,,,,,,"You can drink this potion to double your size until you choose to drop this form or your next rest. While in this form, you have a +2 bonus to Strength and a +1 bonus to your Proficiency."
+primary_weapon,Halberd,Strength,,d10+2 phy,Two-Handed,1,,,
+primary_weapon,Hallowed Axe,Strength,Melee,d8+1 mag,One-Handed,1,,,
+primary_weapon,Hammer of Exota,Instinct,Melee,d8+6 mag,Two-Handed,2,,,
+primary_weapon,Hammer of Wrath,Strength,Melee,d10+7 phy,Two-Handed,3,,,
+item,Hand Cannon,,,,,,,,"Trait: Finesse; Range: Very Far; Damage: d6+12 phy; Burden: One-Handed Feature: Reloading: After you make an attack, roll a d6. On a 1, you must mark a Stress to reload this weapon before you can fire it again."
+secondary_weapon,Hand Crossbow,Finesse,Far,d6+1 phy,One-Handed,1,,,
+item,Hand Runes,,,,,,,,Trait: Instinct; Range: Very Close; Damage: d10 mag; Burden: One-Handed
+item,Hand Sling,,,,,,,,"Trait: Finesse; Range: Very Far; Damage: d6+4 phy; Burden: One-Handed Feature: Versatile: This weapon can also be used with these statistics—Finesse, Close, d8+4."
+armor,Harrowbone Armor,,,,,2,,,
+consumable,Health Potion,,,,,,,,
+primary_weapon,Heavy-Frame Wheelchair,Strength,Melee,d12+3 phy,Two-Handed,1,Heavy,−1 to Evasion,
+item,Homing Compasses,,,,,,,,These two compasses point toward each other no matter how far apart they are.
+item,Honing Relic,,,,,,,,You gain a +1 bonus to an Experience of your choice. You can only carry one relic.
+item,Hopehold Flare,,,,,,,,"When you use this flare, allies within Close range roll a d6 when they spend a Hope. On a result of 6, they gain the effect of that Hope without spending it. The flare lasts until the end of the scene."
+item,Hopekeeper Locket,,,,,,,,"During a long rest, if you have 6 Hope, you can spend a Hope to imbue this locket with your bountiful resolve. When you have 0 Hope, you can use the locket to immediately gain a Hope. The locket must be re-imbued before it can be used this way again."
+item,Hotspot,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Ilmari’s Rifle,,,,,,,,"Trait: Finesse; Range: Very Far; Damage: d6+6 mag; Burden: One-Handed Feature: Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+primary_weapon,Impact Gauntlet,Strength,Melee,d10+11 phy,One-Handed,4,,,
+primary_weapon,Improved Arcane Gauntlets,Strength,Melee,d10+6 mag,Two-Handed,2,,,
+item,Improved Arcane Shard,,,,,,,,IMPROVED ARCANE SHARD Improved Arcane Shard IMPROVED ARCANE SHARD
+primary_weapon,Improved Arcane-Frame Wheelchair,,Far,d6+3 mag,One-Handed,2,Reliable,+1 to attack rolls,
+primary_weapon,Improved Battleaxe,Strength,Melee,d10+6 phy,Two-Handed,2,,,
+primary_weapon,Improved Broadsword,Agility,Melee,d8+3 phy,One-Handed,2,Reliable,+1 to attack rolls,
+armor,Improved Chainmail Armor,,,,,2,Heavy,−1 to Evasion,
+primary_weapon,Improved Crossbow,Finesse,Far,d6+4 phy,One-Handed,2,,,
+item,Improved Cutlass,,,,,,,,Trait: Presence; Range: Melee; Damage: d8+4 phy; Burden: One-Handed
+primary_weapon,Improved Dagger,Finesse,Melee,d8+4 phy,One-Handed,2,,,
+primary_weapon,Improved Dualstaff,Instinct,Far,d6+6 mag,Two-Handed,2,,,
+armor,Improved Full Plate Armor,,,,,2,Heavy,−1 to Evasion,
+armor,Improved Gambeson Armor,,,,,2,,,
+primary_weapon,Improved Glowing Rings,Agility,,d10+5 mag,Two-Handed,2,,,
+secondary_weapon,Improved Grappler,Finesse,Close,d6+2 phy,One-Handed,2,Hooked,"On a successful attack, you can pull the target into Melee range.",
+primary_weapon,Improved Greatstaff,,Very Far,d6+3 mag,Two-Handed,2,,,
+primary_weapon,Improved Greatsword,Strength,Melee,d10+6 phy,Two-Handed,2,,,
+item,Improved Grindletooth Venom,,,,,,,,IMPROVED GRINDLETOOTH VENOM Improved Grindletooth Venom IMPROVED GRINDLETOOTH VENOM
+primary_weapon,Improved Halberd,Strength,,d10+5 phy,Two-Handed,2,,,
+primary_weapon,Improved Hallowed Axe,Strength,Melee,d8+4 mag,One-Handed,2,,,
+secondary_weapon,Improved Hand Crossbow,Finesse,Far,d6+3 phy,One-Handed,2,,,
+item,Improved Hand Runes,,,,,,,,Trait: Instinct; Range: Very Close; Damage: d10+3 mag; Burden: One-Handed
+primary_weapon,Improved Heavy-Frame Wheelchair,Strength,Melee,d12+6 phy,Two-Handed,2,Heavy,−1 to Evasion,
+armor,Improved Leather Armor,,,,,2,,,
+primary_weapon,Improved Light-Frame Wheelchair,Agility,Melee,d8+3 phy,One-Handed,2,,,
+primary_weapon,Improved Longbow,Agility,Very Far,d8+6 phy,Two-Handed,2,,,
+primary_weapon,Improved Longsword,Agility,Melee,d10+6 phy,Two-Handed,2,,,
+item,Improved Mace,,,,,,,,Trait: Strength; Range: Melee; Damage: d8+4 phy; Burden: One-Handed
+primary_weapon,Improved Quarterstaff,Instinct,Melee,d10+6 phy,Two-Handed,2,,,
+item,Improved Rapier,,,,,,,,"Trait: Presence; Range: Melee; Damage: d8+3 phy; Burden: One-Handed Feature: Quick: When you make an attack, you can mark a Stress to target another creature within range."
+item,Improved Returning Blade,,,,,,,,IMPROVED RETURNING BLADE Improved Returning Blade IMPROVED RETURNING BLADE
+item,Improved Round Shield,,,,,,,,IMPROVED ROUND SHIELD Improved Round Shield IMPROVED ROUND SHIELD
+item,Improved Scepter,,,,,,,,"Trait: Presence; Range: Far; Damage: d6+3 mag; Burden: Two-Handed Feature: Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+3."
+primary_weapon,Improved Shortbow,Agility,Far,d6+6 phy,Two-Handed,2,,,
+primary_weapon,Improved Shortstaff,Instinct,Close,d8+4 mag,One-Handed,2,,,
+primary_weapon,Improved Shortsword,Agility,Melee,d8+2 phy,One-Handed,2,,,
+primary_weapon,Improved Small Dagger,Finesse,Melee,d8+2 phy,One-Handed,2,,,
+primary_weapon,Improved Spear,Finesse,,d8+6 phy,Two-Handed,2,,,
+item,Improved Tower Shield,,,,,,,,IMPROVED TOWER SHIELD Improved Tower Shield IMPROVED TOWER SHIELD
+item,Improved Wand,,,,,,,,Trait: Knowledge; Range: Far; Damage: d6+4 mag; Burden: One-Handed
+primary_weapon,Improved Warhammer,Strength,Melee,d12+6 phy,Two-Handed,2,Heavy,−1 to Evasion,
+item,Improved Whip,,,,,,,,Trait: Presence; Range: Very Close; Damage: d6+2 phy; Burden: One-Handed Feature: Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.
+item,Infinite Bag,,,,,,,,"When you store items in this bag, they are kept in a pocket dimension that never runs out of space. You can retrieve an item at any time."
+item,Iron Skillet,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+armor,Irontree Breastplate Armor,,,,,2,,,
+item,Jar of Lost Voices,,,,,,,,You can open this jar to release a deafening echo of voices for a number of minutes equal to your Instinct. Creatures within Far range unprepared for the sound take 6d8 magic damage.
+item,Jumping Root,,,,,,,,Eat this root to leap up to Far range once without needing to roll.
+primary_weapon,Keeper’s Staff,,Far,d6+4 mag,Two-Handed,2,Reliable,+1 to attack rolls,
+item,Knowledge Stone,,,,,,,,"If you die while holding this stone, an ally can take a card from your loadout to place in their loadout or vault. After they take this knowledge, the stone crumbles."
+item,Knuckle Blades,,,,,,,,"Trait: Strength; Range: Melee; Damage: d10+6 phy; Burden: Two-Handed Feature: Brutal: When you roll the maximum value on a damage die, roll an additional damage die."
+item,Knuckle Claws,,,,,,,,"Trait: Strength; Range: Melee; Damage: d6+8 phy; Burden: One-Handed Feature: Doubled Up: When you make an attack with your primary weapon, you can deal damage to another target within Melee range."
+primary_weapon,Labrys Axe,Strength,Melee,d10+7 phy,Two-Handed,3,,,
+item,Lakestrider Boots,,,,,,,,You can walk on the surface of water as if it were soft ground.
+item,Large Fork,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Lasso,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Leather Apron,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+armor,Leather Armor,,,,,1,,,
+primary_weapon,Legendary Arcane Gauntlets,Strength,Melee,d10+12 mag,Two-Handed,4,,,
+primary_weapon,Legendary Arcane-Frame Wheelchair,,Far,d6+9 mag,One-Handed,4,Reliable,+1 to attack rolls,
+primary_weapon,Legendary Battleaxe,Strength,Melee,d10+12 phy,Two-Handed,4,,,
+primary_weapon,Legendary Broadsword,Agility,Melee,d8+9 phy,One-Handed,4,Reliable,+1 to attack rolls,
+armor,Legendary Chainmail Armor,,,,,4,Heavy,−1 to Evasion,
+primary_weapon,Legendary Crossbow,Finesse,Far,d6+10 phy,One-Handed,4,,,
+item,Legendary Cutlass,,,,,,,,Trait: Presence; Range: Melee; Damage: d8+10 phy; Burden: One-Handed
+primary_weapon,Legendary Dagger,Finesse,Melee,d8+10 phy,One-Handed,4,,,
+primary_weapon,Legendary Dualstaff,Instinct,Far,d8+12 mag,Two-Handed,4,,,
+armor,Legendary Full Plate Armor,,,,,4,Heavy,−1 to Evasion,
+armor,Legendary Gambeson Armor,,,,,4,,,
+primary_weapon,Legendary Glowing Rings,Agility,,d10+11 mag,Two-Handed,4,,,
+secondary_weapon,Legendary Grappler,Finesse,Close,d6+6 phy,One-Handed,4,Hooked,"On a successful attack, you can pull the target into Melee range.",
+primary_weapon,Legendary Greatstaff,,Very Far,d6+9 mag,Two-Handed,4,,,
+primary_weapon,Legendary Greatsword,Strength,Melee,d10+12 phy,Two-Handed,4,,,
+primary_weapon,Legendary Halberd,Strength,,d10+11 phy,Two-Handed,4,,,
+primary_weapon,Legendary Hallowed Axe,Strength,Melee,d8+10 mag,One-Handed,4,,,
+secondary_weapon,Legendary Hand Crossbow,Finesse,Far,d6+7 phy,One-Handed,4,,,
+item,Legendary Hand Runes,,,,,,,,Trait: Instinct; Range: Very Close; Damage: d10+9 mag; Burden: One-Handed
+primary_weapon,Legendary Heavy-Frame Wheelchair,Strength,Melee,d12+12 phy,Two-Handed,4,Heavy,−1 to Evasion,
+armor,Legendary Leather Armor,,,,,4,,,
+primary_weapon,Legendary Light-Frame Wheelchair,Agility,Melee,d8+9 phy,One-Handed,4,,,
+primary_weapon,Legendary Longbow,Agility,Very Far,d8+12 phy,Two-Handed,4,,,
+primary_weapon,Legendary Longsword,Agility,Melee,d10+12 phy,Two-Handed,4,,,
+item,Legendary Mace,,,,,,,,Trait: Strength; Range: Melee; Damage: d8+10 phy; Burden: One-Handed
+primary_weapon,Legendary Quarterstaff,Instinct,Melee,d10+12 phy,Two-Handed,4,,,
+item,Legendary Rapier,,,,,,,,"Trait: Presence; Range: Melee; Damage: d8+9 phy; Burden: One-Handed Feature: Quick: When you make an attack, you can mark a Stress to target another creature within range."
+item,Legendary Returning Blade,,,,,,,,LEGENDARY RETURNING BLADE Legendary Returning Blade LEGENDARY RETURNING BLADE
+item,Legendary Round Shield,,,,,,,,LEGENDARY ROUND SHIELD Legendary Round Shield LEGENDARY ROUND SHIELD
+item,Legendary Scepter,,,,,,,,"Trait: Presence; Range: Far; Damage: d6+9 mag; Burden: Two-Handed Feature: Versatile: This weapon can also be used with these statistics—Presence, Melee, d8+6."
+primary_weapon,Legendary Shortbow,Agility,Far,d6+12 phy,Two-Handed,4,,,
+primary_weapon,Legendary Shortstaff,Instinct,Close,d8+10 mag,One-Handed,4,,,
+primary_weapon,Legendary Shortsword,Agility,Melee,d8+6 phy,One-Handed,4,,,
+primary_weapon,Legendary Small Dagger,Finesse,Melee,d8+6 phy,One-Handed,4,,,
+primary_weapon,Legendary Spear,Finesse,,d8+12 phy,Two-Handed,4,,,
+item,Legendary Tower Shield,,,,,,,,LEGENDARY TOWER SHIELD Legendary Tower Shield LEGENDARY TOWER SHIELD
+item,Legendary Wand,,,,,,,,Trait: Knowledge; Range: Far; Damage: d6+10 mag; Burden: One-Handed
+primary_weapon,Legendary Warhammer,Strength,Melee,d12+12 phy,Two-Handed,4,Heavy,−1 to Evasion,
+item,Legendary Whip,,,,,,,,Trait: Presence; Range: Very Close; Damage: d6+6 phy; Burden: One-Handed Feature: Startling: Mark a Stress to crack the whip and force all adversaries within Melee range back to Close range.
+primary_weapon,Light-Frame Wheelchair,Agility,Melee,,One-Handed,1,,,
+primary_weapon,Longbow,Agility,Very Far,d8+3 phy,Two-Handed,1,,,
+primary_weapon,Longsword,Agility,Melee,d10+3 phy,Two-Handed,1,,,
+item,Lorekeeper,,,,,,,,You can store the name and details of up to three hostile creatures inside this book. You gain a +1 bonus to action rolls against those creatures.
+item,Mace,,,,,,,,Trait: Strength; Range: Melee; Damage: d8+1 phy; Burden: One-Handed
+item,Mage Orb,,,,,,,,"Trait: Knowledge; Range: Far; Damage: d6+7 mag; Burden: One-Handed Feature: Powerful: On a successful attack, roll an additional damage die and discard the lowest result."
+item,Magus Revolver,,,,,,,,"Trait: Finesse; Range: Very Far; Damage: d6+13 mag; Burden: One-Handed Feature: Reloading: After you make an attack, roll a d6. On a result of 1, you must mark a Stress to reload this weapon before you can fire it again."
+item,Major Arcane Shard,,,,,,,,You can make a Finesse Roll to throw this shard at a group of adversaries within Far range. Targets you succeed against take 4d20 magic damage.
+consumable,Major Attune Potion,,,,,,,,You gain a +1 bonus to your Instinct until your next rest.
+consumable,Major Bolster Potion,,,,,,,,You gain a +1 bonus to your Strength until your next rest.
+consumable,Major Charm Potion,,,,,,,,You gain a +1 bonus to your Presence until your next rest.
+consumable,Major Control Potion,,,,,,,,You gain a +1 bonus to your Finesse until your next rest.
+consumable,Major Enlighten Potion,,,,,,,,MAJOR ENLIGHTEN POTION Major Enlighten Potion MAJOR ENLIGHTEN POTION
+consumable,Major Health Potion,,,,,,,,
+consumable,Major Stamina Potion,,,,,,,,
+consumable,Major Stride Potion,,,,,,,,You gain a +1 bonus to your Agility until your next rest. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Manacles,,,,,,,,This pair of locking cuffs comes with a key.
+item,Meridian Cutlass,,,,,,,,"Trait: Presence; Range: Melee; Damage: d10+5 phy; Burden: One-Handed Feature: Dueling: When there are no other creatures within Close range of the target, gain advantage on your attack roll against them."
+item,Midas Scythe,,,,,,,,Trait: Knowledge; Range: Melee; Damage: d10+9 mag; Burden: Two-Handed Feature: Greedy: Spend a handful of gold to gain a +1 bonus to your Proficiency on a damage roll.
+consumable,Minor Health Potion,,,,,,,,
+consumable,Minor Health Potion Recipe,,,,,,,,MINOR HEALTH POTION RECIPE Minor Health Potion Recipe MINOR HEALTH POTION RECIPE
+consumable,Minor Stamina Potion,,,,,,,,
+consumable,Minor Stamina Potion Recipe,,,,,,,,MINOR STAMINA POTION RECIPE Minor Stamina Potion Recipe MINOR STAMINA POTION RECIPE
+item,Mirror of Marigold,,,,,,,,"When you take damage, you can spend a Hope to negate that damage, after which the mirror shatters."
+item,Monett’s Cloak,,,,,,,,Base Thresholds: 16 / 39; Base Score: 6 Feature: Magic: You can’t mark an Armor Slot to reduce physical damage.
+item,Morphing Clay,,,,,,,,"You can spend a Hope to use this clay, altering your face enough to make you unrecognizable until your next rest."
+item,Mythic Dust,,,,,,,,You can apply this dust to a weapon that deals magic damage to add a d12 to your next damage roll with that weapon.
+item,Mythic Dust Recipe,,,,,,,,"As a downtime move, you can use a handful of fine gold dust to craft Mythic Dust."
+item,Network Tether,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Ogre Musk,,,,,,,,You can use this musk to prevent anyone from tracking you by mundane or magical means until your next rest.
+item,Paragon’s Chain,,,,,,,,"As a downtime move, you can meditate on an ideal or principle you hold dear and focus your will into this chain. Once per long rest, you can spend a Hope to roll a d20 as your Hope Die for rolls that directly align with that principle."
+primary_weapon,Paring Knife,,,,,,,,
+primary_weapon,Parrying Dagger,Finesse,Melee,d6+2 phy,One-Handed,2,,,
+item,Phoenix Feather,,,,,,,,"If you have at least one Phoenix Feather on you when you fall unconscious, you gain a +1 bonus to the roll you make to determine whether you gain a scar."
+item,Piercing Arrows,,,,,,,,"Three times per rest when you succeed on an attack with one of these arrows, you can add your Proficiency to the damage roll."
+item,Piper Whistle,,,,,,,,"This handcrafted whistle has a distinctive sound. When you blow this whistle, its piercing tone can be heard within a 1-mile radius."
+item,Pitchfork,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Portal Seed,,,,,,,,You can plant this seed in the ground to grow a portal in that spot. The portal is ready to use in 24 hours. You can use this portal to travel to any other location where you planted a portal seed. A portal can be destroyed by dealing any amount of magic damage to it.
+consumable,Potion of Stability,,,,,,,,You can drink this potion to choose one additional downtime move.
+primary_weapon,Powered Gauntlet,,Close,d6+4 phy,One-Handed,3,,,
+item,Premium Bedroll,,,,,,,,"During downtime, you automatically clear a Stress."
+item,Primer Shard,,,,,,,,"Trait: Instinct; Range: Very Close; Damage: d4 phy; Burden: One-Handed Feature: Locked On: On a successful attack, your next attack against the same target with your primary weapon automatically succeeds."
+primary_weapon,Quarterstaff,Instinct,Melee,d10+3 phy,Two-Handed,1,,,
+item,Quilted Clothing,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+item,Rapier,,,,,,,,"Trait: Presence; Range: Melee; Damage: d8 phy; Burden: One-Handed Feature: Quick: When you make an attack, you can mark a Stress to target another creature within range."
+item,Redthorn Saliva,,,,,,,,You can apply this saliva to a weapon that deals physical damage to add a d12 to your next damage roll with that weapon.
+item,Replication Parchment,,,,,,,,REPLICATION PARCHMENT Replication Parchment REPLICATION PARCHMENT
+item,Retractable Saber,,,,,,,,Trait: Presence; Range: Melee; Damage: d10+7 phy; Burden: One-Handed Feature: Retractable: The blade can be hidden in the hilt to avoid detection. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Returning Axe,Agility,Close,d6+4 phy,One-Handed,2,,,
+item,Returning Blade,,,,,,,,"Trait: Finesse; Range: Close; Damage: d8 mag; Burden: One-Handed Feature: Returning: When this weapon is thrown within its range, it appears in your hand immediately after the attack."
+item,Revolver,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Ricochet Axes,Agility,Far,d6+11 phy,Two-Handed,4,,,
+item,Rifle,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+primary_weapon,Ring of Resistance,,,,,,,,
+primary_weapon,Ring of Silence,,,,,,,,
+primary_weapon,Ring of Unbreakable Resolve,,,,,,,,
+item,Rolling Pin,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART.
+armor,Rosewild Armor,,,,,2,,,
+item,Round Shield,,,,,,,,Trait: Strength; Range: Melee; Damage: d4 phy; Burden: One-Handed Feature: Protective: +1 to Armor Score This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Runes of Fortification,,,,,,,,RUNES OF FORTIFICATION Runes of Fortification RUNES OF FORTIFICATION
+item,Runes of Ruination,,,,,,,,"Trait: Knowledge; Range: Very Close; Damage: d20+4 mag; Burden: One-Handed Feature: Painful: Each time you make a successful attack, you must mark a Stress. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+armor,Runetan Floating Armor,,,,,2,,,
+armor,Savior Chainmail,,,,,4,,,
+item,Scepter,,,,,,,,"Trait: Presence; Range: Far; Damage: d6 mag; Burden: Two-Handed Feature: Versatile: This weapon can also be used with these statistics—Presence, Melee, d8. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Scepter of Elias,,,,,,,,"Trait: Presence; Range: Far; Damage: d6+3 mag; Burden: One-Handed Feature: Invigorating: On a successful attack, roll a d4. On a result of 4, clear a Stress. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Shard of Memory,,,,,,,,"Once per long rest, you can spend 2 Hope to recall a domain card from your vault instead of paying its Recall Cost. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Sharpened Rake,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Shortbow,Agility,Far,d6+3 phy,Two-Handed,1,,,
+primary_weapon,Shortstaff,Instinct,Close,d8+1 mag,One-Handed,1,,,
+primary_weapon,Shortsword,Agility,Melee,,One-Handed,1,,,
+item,Shotgun,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+consumable,Shrinking Potion,,,,,,,,"You can drink this potion to halve your size until you choose to drop this form or your next rest. While in this form, you have a +2 bonus to Agility and a −1 penalty to your Proficiency. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Sickle,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Siphoning Gauntlets,,Melee,d10+9 mag,Two-Handed,4,,,
+item,Skeleton Key,,,,,,,,"When you use this key to open a locked door, you gain advantage on the Finesse Roll. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+primary_weapon,Sledge Axe,Strength,Melee,d12+13 phy,Two-Handed,4,,,
+primary_weapon,Sledgehammer,,,,,,,,
+item,Sleeping Sap,,,,,,,,You can drink this potion to fall asleep for a full night’s rest. You clear all Stress upon waking. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Slingshot,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Small Dagger,Finesse,Melee,,One-Handed,1,,,
+item,Small Revolver,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Snap Powder,,,,,,,,Mark a Stress and clear a HP. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Sparkling Staff,,,,,,,,
+item,Speaking Orbs,,,,,,,,This pair of orbs allows any creatures holding them to communicate with each other across any distance. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Spear,Finesse,,d8+3 phy,Two-Handed,1,,,
+primary_weapon,Spiked Bow,Agility,Very Far,d6+7 phy,Two-Handed,3,,,
+armor,Spiked Plate Armor,,,,,3,,,
+item,Spiked Shield,,,,,,,,Trait: Strength; Range: Melee; Damage: d6+2 phy; Burden: One-Handed Feature: Double Duty: +1 to Armor Score; +1 to primary weapon damage within Melee range This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+consumable,Stamina Potion,,,,,,,,This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Stardrop,,,,,,,,You can use this stardrop to summon a hailstorm of comets that deals 8d20 physical damage to all targets within Very Far range. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+primary_weapon,Steelforged Halberd,Strength,,d8+4 phy,Two-Handed,2,,,
+consumable,Stride Potion,,,,,,,,You gain a +1 bonus to your next Agility Roll. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Stride Relic,,,,,,,,You gain a +1 bonus to your Agility. You can only carry one relic. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Sun Tree Sap,,,,,,,,"Consume this sap to roll a d6. On a result of 5–6, clear 2 HP. On a result of 2–4, clear 3 Stress. On a result of 1, see through the veil of death and return changed, gaining one scar. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Suspended Rod,,,,,,,,"This flat rod is inscribed with runes. When you activate the rod, it is immediately suspended in place. Until the rod is deactivated, it can’t move, doesn’t abide by the rules of gravity, and remains in place. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+item,Sweet Moss,,,,,,,,You can consume this moss during a rest to clear 1d10 HP or 1d10 Stress. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Swinging Ropeblade,,,,,,,,"Trait: Presence; Range: Close; Damage: d8+9 phy; Burden: Two-Handed Feature: Grappling: On a successful attack, you can spend a Hope to Restrain the target or pull them into Melee range with you. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+primary_weapon,Sword of Light & Flame,Strength,Melee,d10+11 mag,Two-Handed,4,,,
+item,Table Shield,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Talon Blades,,,,,,,,"Trait: Finesse; Range: Close; Damage: d10+7 phy; Burden: Two-Handed Feature: Brutal: When you roll the maximum value on a damage die, roll an additional damage die. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage."
+primary_weapon,Thistlebow,Instinct,Far,d6+13 mag,Two-Handed,4,Reliable,+1 to attack rolls,
+item,Tower Shield,,,,,,,,Trait: Strength; Range: Melee; Damage: d6 phy; Burden: One-Handed Feature: Barrier: +2 to Armor Score; −1 to Evasion This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+item,Towline Hook,,,,,,,,CREATE AN ACCOUNT OR SIGN IN TO EXPLORE THE WORLD OF DAGGERHEART. This service utilizes reCAPTCHA. Google's Privacy Policy and Terms of Service apply to that usage.
+armor,Tree Bark Armor,,,,,,,,
+armor,Tyris Soft Armor,,,,,2,,,
+item,Unstable Arcane Shard,,,,,,,,UNSTABLE ARCANE SHARD Unstable Arcane Shard UNSTABLE ARCANE SHARD
+primary_weapon,Urok Broadsword,Finesse,Melee,d8+3 phy,One-Handed,2,,,
